@@ -1,0 +1,78 @@
+"use client";
+import { useSyncExternalStore } from "react";
+import { getProduct } from "./products";
+
+export type Line = { slug: string; color: string; option?: string; qty: number };
+
+const KEY = "sirjay-cart";
+const EMPTY: Line[] = [];
+const listeners = new Set<() => void>();
+let cache: Line[] | null = null;
+
+export const lineId = (l: Omit<Line, "qty">) => [l.slug, l.color, l.option ?? ""].join("|");
+
+function read(): Line[] {
+  if (cache) return cache;
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) ?? "[]");
+    // Drop anything that is no longer in the catalogue.
+    cache = Array.isArray(saved) ? saved.filter((l) => l && getProduct(l.slug)?.colors.some((c) => c.name === l.color) && l.qty > 0) : EMPTY;
+  } catch {
+    cache = EMPTY;
+  }
+  return cache!;
+}
+
+function write(next: Line[]) {
+  cache = next;
+  try {
+    localStorage.setItem(KEY, JSON.stringify(next));
+  } catch {}
+  listeners.forEach((l) => l());
+}
+
+function subscribe(cb: () => void) {
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === KEY || e.key === null) {
+      cache = null;
+      cb();
+    }
+  };
+  listeners.add(cb);
+  window.addEventListener("storage", onStorage);
+  return () => {
+    listeners.delete(cb);
+    window.removeEventListener("storage", onStorage);
+  };
+}
+
+export const useCart = () => useSyncExternalStore(subscribe, read, () => EMPTY);
+
+/** False on the server and during hydration, so pages don't flash an empty cart. */
+export const useReady = () => useSyncExternalStore(() => () => {}, () => true, () => false);
+
+export const MAX_QTY = 10;
+
+/** Fired when something is added, so the cart drawer can open. */
+export const ADDED = "sirjay:added";
+
+export function addToCart(line: Line) {
+  const id = lineId(line);
+  const lines = read();
+  const found = lines.some((l) => lineId(l) === id);
+  write(found ? lines.map((l) => (lineId(l) === id ? { ...l, qty: Math.min(MAX_QTY, l.qty + line.qty) } : l)) : [...lines, line]);
+  window.dispatchEvent(new CustomEvent(ADDED, { detail: id }));
+}
+
+export function setQty(id: string, qty: number) {
+  write(qty < 1 ? read().filter((l) => lineId(l) !== id) : read().map((l) => (lineId(l) === id ? { ...l, qty: Math.min(MAX_QTY, qty) } : l)));
+}
+
+export const clearCart = () => write([]);
+
+export function unitPrice(l: Line) {
+  const p = getProduct(l.slug)!;
+  return p.price + (p.options?.find((o) => o.label === l.option)?.add ?? 0);
+}
+
+export const subtotal = (lines: Line[]) => lines.reduce((sum, l) => sum + unitPrice(l) * l.qty, 0);

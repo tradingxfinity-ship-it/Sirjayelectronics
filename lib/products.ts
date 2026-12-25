@@ -1,0 +1,164 @@
+// Sample catalogue. Prices, deals and specs are placeholders until the client
+// supplies the real list. Photos are free Unsplash stand-ins, see CREDITS.md.
+
+export type Category = "phones" | "accessories" | "gadgets" | "electronics";
+
+export type Color = { name: string; hex: string; image: string };
+
+export type Product = {
+  slug: string;
+  name: string;
+  brand: string;
+  category: Category;
+  price: number;
+  /** Old price. Set it to put the product in the deals section. */
+  was?: number;
+  /** Backdrop colour behind the photo. */
+  tint: string;
+  colors: Color[];
+  options?: { label: string; add: number }[];
+  optionName?: string;
+  /** Shown on the product page when set, e.g. "New" or "UK used". */
+  condition?: string;
+  summary: string;
+  /** Three headline facts for the product page. */
+  facts: [string, string][];
+  specs: [string, string][];
+};
+
+export const categories: { slug: Category; name: string; blurb: string; face: string }[] = [
+  { slug: "phones", name: "Phones", blurb: "iPhones and Android, from everyday to flagship.", face: "galaxy-s25-ultra" },
+  { slug: "accessories", name: "Accessories", blurb: "Chargers, cables, cases and power banks.", face: "usb-c-cable" },
+  { slug: "gadgets", name: "Gadgets", blurb: "Watches, sound and gaming.", face: "sony-wh-1000xm5" },
+  { slug: "electronics", name: "Electronics", blurb: "Laptops, TVs, tablets and backup power.", face: "macbook-air-13" },
+];
+
+const img = (file: string) => `/products/${file}.webp`;
+const mint = "#cfe9dc", sand = "#f1e2bd", sky = "#cfe0f3", blush = "#f3d6cd", stone = "#dfe3e0", lilac = "#dcd8f0";
+
+export const products: Product[] = [
+  { slug: "iphone-16-pro-max", name: "iPhone 16 Pro Max", brand: "Apple", category: "phones", price: 2150000, tint: sand,
+    colors: [{ name: "Natural Titanium", hex: "#a79a8b", image: img("iphone-16-pro-max") }, { name: "White Titanium", hex: "#e6e5e1", image: img("iphone-16-pro-max-white") }],
+    options: [{ label: "256GB", add: 0 }, { label: "512GB", add: 320000 }],
+    summary: "Apple’s largest iPhone 16, with a titanium frame and a 5x telephoto camera.",
+    facts: [["6.9-inch", "OLED screen"], ["48MP", "main camera"], ["A18 Pro", "chip"]],
+    specs: [["Screen", "6.9-inch OLED, 120Hz"], ["Chip", "A18 Pro"], ["Cameras", "48MP main, 48MP ultra wide, 12MP 5x telephoto"], ["Frame", "Titanium"], ["Charging port", "USB-C"], ["Size", "163 × 77.6 × 8.3 mm"]] },
+  { slug: "galaxy-s25-ultra", name: "Galaxy S25 Ultra", brand: "Samsung", category: "phones", price: 1820000, was: 1950000, tint: sky,
+    colors: [{ name: "Titanium Gray", hex: "#a3a79c", image: img("galaxy-s25-ultra") }],
+    options: [{ label: "256GB", add: 0 }, { label: "512GB", add: 210000 }],
+    summary: "Samsung’s flagship, with a 200MP camera and a built-in S Pen.",
+    facts: [["200MP", "main camera"], ["6.9-inch", "AMOLED screen"], ["5,000mAh", "battery"]],
+    specs: [["Screen", "6.9-inch AMOLED, 120Hz"], ["Memory", "12GB RAM"], ["Main camera", "200MP"], ["Battery", "5,000mAh"], ["SIM", "Dual SIM"], ["Size", "162.8 × 77.6 × 8.2 mm"]] },
+  { slug: "iphone-16", name: "iPhone 16", brand: "Apple", category: "phones", price: 1290000, tint: lilac,
+    colors: [{ name: "Ultramarine", hex: "#6f97ec", image: img("iphone-16-ultramarine") }, { name: "Black", hex: "#34393a", image: img("iphone-16-black") }],
+    options: [{ label: "128GB", add: 0 }, { label: "256GB", add: 180000 }],
+    summary: "The standard iPhone 16. Compact, quick, and easy to use one-handed.",
+    facts: [["6.1-inch", "OLED screen"], ["48MP", "main camera"], ["A18", "chip"]],
+    specs: [["Screen", "6.1-inch OLED, 60Hz"], ["Chip", "A18"], ["Main camera", "48MP"], ["Charging port", "USB-C"], ["Size", "147.6 × 71.6 × 7.8 mm"]] },
+  { slug: "pixel-9-pro-xl", name: "Pixel 9 Pro XL", brand: "Google", category: "phones", price: 1420000, tint: stone,
+    colors: [{ name: "Obsidian", hex: "#3a3c3b", image: img("pixel-9-pro-xl") }],
+    options: [{ label: "128GB", add: 0 }, { label: "256GB", add: 130000 }],
+    summary: "Google’s biggest Pixel 9, known for dependable photos in any light.",
+    facts: [["50MP", "main camera"], ["16GB", "memory"], ["5,060mAh", "battery"]],
+    specs: [["Screen", "6.8-inch OLED, 120Hz"], ["Chip", "Tensor G4"], ["Memory", "16GB RAM"], ["Main camera", "50MP"], ["Battery", "5,060mAh"]] },
+  { slug: "xiaomi-15", name: "Xiaomi 15", brand: "Xiaomi", category: "phones", price: 1080000, tint: blush,
+    colors: [{ name: "Titanium", hex: "#8d8684", image: img("xiaomi-15") }],
+    summary: "A compact flagship with a bright screen and a long-lasting battery.",
+    facts: [["6.36-inch", "OLED screen"], ["12GB", "memory"], ["5,240mAh", "battery"]],
+    specs: [["Screen", "6.36-inch OLED, 120Hz"], ["Memory", "12GB RAM"], ["Storage", "256GB"], ["Main camera", "50MP"], ["Battery", "5,240mAh"]] },
+  { slug: "infinix-note-40-pro", name: "Note 40 Pro", brand: "Infinix", category: "phones", price: 315000, was: 365000, tint: mint,
+    colors: [{ name: "Titan Gold", hex: "#d9cf97", image: img("infinix-note-40-pro") }],
+    summary: "A curved AMOLED screen and a 108MP camera at a mid-range price.",
+    facts: [["108MP", "main camera"], ["120Hz", "AMOLED screen"], ["5,000mAh", "battery"]],
+    specs: [["Screen", "6.78-inch AMOLED, 120Hz"], ["Memory", "8GB RAM"], ["Storage", "256GB"], ["Main camera", "108MP"], ["Battery", "5,000mAh"], ["SIM", "Dual SIM"]] },
+  { slug: "tecno-spark-20-pro", name: "Spark 20 Pro", brand: "Tecno", category: "phones", price: 238000, tint: sand,
+    colors: [{ name: "Glossy Blue", hex: "#a9cfdf", image: img("tecno-spark-20-pro") }],
+    summary: "Plenty of storage, a smooth screen and a full-day battery for less.",
+    facts: [["108MP", "main camera"], ["256GB", "storage"], ["5,000mAh", "battery"]],
+    specs: [["Screen", "6.78-inch, 120Hz"], ["Memory", "8GB RAM"], ["Storage", "256GB"], ["Main camera", "108MP"], ["Battery", "5,000mAh"], ["SIM", "Dual SIM"]] },
+
+  { slug: "power-bank-10000", name: "10,000mAh power bank", brand: "Gomi", category: "accessories", price: 28000, was: 35000, tint: lilac,
+    colors: [{ name: "Marble", hex: "#bcc3e6", image: img("power-bank-marble") }, { name: "Silver", hex: "#b9bebf", image: img("power-bank") }],
+    summary: "Slips into a pocket and charges two devices at once.",
+    facts: [["10,000mAh", "capacity"], ["2", "ports"], ["USB-C", "in and out"]],
+    specs: [["Capacity", "10,000mAh"], ["Ports", "USB-C and USB-A"]] },
+  { slug: "fast-charger-67w", name: "67W fast charger", brand: "Xiaomi", category: "accessories", price: 24000, tint: blush,
+    colors: [{ name: "White", hex: "#eceeed", image: img("charger") }],
+    summary: "Quick wall charging for phones and small laptops.",
+    facts: [["67W", "output"], ["USB", "port"], ["2-pin", "plug"]],
+    specs: [["Output", "67W"], ["Plug", "Two-pin, needs an adapter for three-pin sockets"]] },
+  { slug: "usb-c-cable", name: "Braided USB-C cable", brand: "Baseus", category: "accessories", price: 9500, tint: sand,
+    colors: [{ name: "Black and gold", hex: "#2f2f2f", image: img("usb-c-cable") }],
+    summary: "Tough braided cable with metal ends that won’t fray at the neck.",
+    facts: [["5Gbps", "data speed"], ["USB-C", "both ends"], ["Braided", "sleeve"]],
+    specs: [["Ends", "USB-C to USB-C"], ["Data", "5Gbps"], ["Sleeve", "Braided"]] },
+  { slug: "magsafe-clear-case", name: "Clear MagSafe case", brand: "Spigen", category: "accessories", price: 22000, tint: mint,
+    colors: [{ name: "Clear", hex: "#dbe5ea", image: img("magsafe-case") }],
+    summary: "Shows the phone’s colour, protects its corners and snaps to magnetic chargers.",
+    facts: [["MagSafe", "ready"], ["Clear", "hard back"], ["Raised", "camera edge"]],
+    specs: [["Fits", "iPhone 17 Pro"], ["Magnets", "Works with MagSafe chargers"]] },
+
+  { slug: "sony-wh-1000xm5", name: "WH-1000XM5", brand: "Sony", category: "gadgets", price: 415000, was: 465000, tint: sand,
+    colors: [{ name: "Black", hex: "#2b2b2c", image: img("sony-xm5") }],
+    summary: "Over-ear headphones that hush the generator next door.",
+    facts: [["30 hours", "battery"], ["8", "noise-cancelling mics"], ["250g", "weight"]],
+    specs: [["Battery", "Up to 30 hours"], ["Noise cancelling", "Yes"], ["Weight", "250g"], ["Connection", "Bluetooth and 3.5mm cable"]] },
+  { slug: "galaxy-buds", name: "Galaxy Buds", brand: "Samsung", category: "gadgets", price: 98000, tint: sky,
+    colors: [{ name: "White", hex: "#e4e4e4", image: img("galaxy-buds") }],
+    summary: "Small wireless earbuds in a case that disappears into a pocket.",
+    facts: [["Wireless", "earbuds"], ["USB-C", "charging case"], ["Silicone", "tips"]],
+    specs: [["Fit", "Silicone tips"], ["Charging", "USB-C case"], ["Connection", "Bluetooth"]] },
+  { slug: "apple-watch", name: "Apple Watch", brand: "Apple", category: "gadgets", price: 395000, tint: blush,
+    colors: [{ name: "Midnight", hex: "#26292d", image: img("apple-watch") }],
+    options: [{ label: "40mm", add: 0 }, { label: "44mm", add: 45000 }], optionName: "Case size",
+    summary: "Tracks workouts and sleep, and shows calls from your iPhone.",
+    facts: [["18 hours", "battery"], ["50m", "water resistance"], ["iPhone", "required"]],
+    specs: [["Works with", "iPhone"], ["Water resistance", "50m"], ["Battery", "Up to 18 hours"]] },
+  { slug: "jbl-flip", name: "Flip speaker", brand: "JBL", category: "gadgets", price: 158000, was: 185000, tint: mint,
+    colors: [{ name: "Black", hex: "#262626", image: img("jbl-black") }, { name: "Red", hex: "#a8231c", image: img("jbl-red") }],
+    summary: "A loud, waterproof speaker that fits in a bag.",
+    facts: [["12 hours", "battery"], ["Waterproof", "body"], ["Bluetooth", "connection"]],
+    specs: [["Battery", "Up to 12 hours"], ["Water", "Waterproof"], ["Connection", "Bluetooth"]] },
+  { slug: "dualsense", name: "DualSense controller", brand: "Sony", category: "gadgets", price: 118000, tint: sky,
+    colors: [{ name: "White", hex: "#e9ebf0", image: img("dualsense") }],
+    summary: "The wireless controller for PlayStation 5. Also works with PC.",
+    facts: [["PS5", "and PC"], ["USB-C", "charging"], ["Haptic", "feedback"]],
+    specs: [["Works with", "PS5, PC"], ["Charging port", "USB-C"], ["Connection", "Bluetooth"]] },
+
+  { slug: "macbook-air-13", name: "MacBook Air 13-inch", brand: "Apple", category: "electronics", price: 1850000, tint: sky,
+    colors: [{ name: "Silver", hex: "#d5d8d9", image: img("macbook-air") }],
+    options: [{ label: "256GB", add: 0 }, { label: "512GB", add: 290000 }],
+    summary: "A light, silent laptop that lasts through a working day without power.",
+    facts: [["18 hours", "battery"], ["1.24kg", "weight"], ["16GB", "memory"]],
+    specs: [["Screen", "13.6-inch"], ["Memory", "16GB"], ["Battery", "Up to 18 hours"], ["Weight", "1.24kg"]] },
+  { slug: "dell-laptop", name: "14-inch laptop", brand: "Dell", category: "electronics", price: 685000, tint: stone,
+    colors: [{ name: "Graphite", hex: "#55585a", image: img("dell-laptop") }],
+    summary: "A dependable Windows laptop for school and office work.",
+    facts: [["14-inch", "Full HD screen"], ["512GB", "SSD"], ["Windows", "11"]],
+    specs: [["Screen", "14-inch Full HD"], ["Memory", "8GB"], ["Storage", "512GB SSD"], ["System", "Windows 11"]] },
+  { slug: "ipad-pro", name: "iPad Pro 11-inch", brand: "Apple", category: "electronics", price: 1390000, tint: lilac,
+    colors: [{ name: "Space Black", hex: "#303235", image: img("ipad-pro") }],
+    options: [{ label: "256GB", add: 0 }, { label: "512GB", add: 280000 }],
+    summary: "A bright, fast tablet for drawing, editing and films.",
+    facts: [["11-inch", "120Hz screen"], ["USB-C", "port"], ["Pencil", "support"]],
+    specs: [["Screen", "11-inch, 120Hz"], ["Charging port", "USB-C"], ["Accessories", "Apple Pencil, Magic Keyboard"]] },
+  { slug: "smart-tv-43", name: "43-inch smart TV", brand: "Hisense", category: "electronics", price: 395000, tint: mint,
+    colors: [{ name: "Black", hex: "#1f2021", image: img("smart-tv") }],
+    summary: "A 4K TV with streaming apps built in.",
+    facts: [["43-inch", "screen"], ["4K", "picture"], ["Wi-Fi", "built in"]],
+    specs: [["Screen", "43-inch 4K"], ["Ports", "HDMI and USB"], ["Wi-Fi", "Yes"]] },
+  { slug: "power-station-1500", name: "Explorer 1500 power station", brand: "Jackery", category: "electronics", price: 1650000, tint: sand,
+    colors: [{ name: "Black and orange", hex: "#3a3e3e", image: img("power-station") }],
+    summary: "Quiet backup for the TV, fridge, fan and Wi-Fi. No fuel, no fumes.",
+    facts: [["1,534Wh", "capacity"], ["1,800W", "output"], ["Solar", "charging"]],
+    specs: [["Capacity", "1,534Wh"], ["Output", "1,800W"], ["Ports", "AC, USB-A and USB-C"], ["Charging", "Wall, car or solar"]] },
+  { slug: "desk-fan", name: "Metal desk fan", brand: "Binatone", category: "electronics", price: 32000, tint: blush,
+    colors: [{ name: "Bronze", hex: "#7a5c4b", image: img("desk-fan") }],
+    summary: "A small, strong fan that can run from a power bank.",
+    facts: [["USB", "powered"], ["All-metal", "body"], ["Tilting", "head"]],
+    specs: [["Power", "USB"], ["Body", "Metal"], ["Head", "Tilts"]] },
+];
+
+export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
+export const pick = (...slugs: string[]) => slugs.map((s) => getProduct(s)!).filter(Boolean);
+export const percentOff = (p: Product) => (p.was ? Math.round((1 - p.price / p.was) * 100) : 0);

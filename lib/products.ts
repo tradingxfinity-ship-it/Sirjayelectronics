@@ -44,9 +44,9 @@ export const categories: { slug: Category; name: string; blurb: string; face: st
 
 /** Smaller shop pages inside a category, such as /shop/televisions. */
 export const collections: { slug: string; name: string; blurb: string; face: string; items: string[] }[] = [
-  { slug: "televisions", name: "Televisions", blurb: "Smart TVs for the bedroom and the parlour.", face: "smart-tv-65", items: ["smart-tv-65", "smart-tv-43"] },
+  { slug: "televisions", name: "Televisions", blurb: "Smart TVs for the bedroom and the parlour.", face: "smart-tv-65", items: ["smart-tv-65", "smart-tv-55", "smart-tv-43"] },
   { slug: "appliances", name: "Appliances", blurb: "Washing machines, fridges, ACs, fans and microwaves.", face: "fridge-side-by-side", items: ["washing-machine-7kg", "fridge-side-by-side", "split-ac", "fridge-freezer", "microwave", "table-fan"] },
-  { slug: "laptops", name: "Laptops", blurb: "For work, school and everything after.", face: "macbook-air-13", items: ["macbook-air-13", "dell-laptop"] },
+  { slug: "laptops", name: "Laptops", blurb: "For work, school and everything after.", face: "macbook-air-13", items: ["macbook-air-13", "macbook-pro-14", "dell-laptop"] },
   { slug: "audio", name: "Audio", blurb: "Headphones, speakers and earbuds.", face: "sony-wh-1000xm5", items: ["sony-wh-1000xm5", "sony-wireless-headphones", "jbl-flip", "galaxy-buds"] },
 ];
 
@@ -152,6 +152,11 @@ export const products: Product[] = [
     summary: "A light, silent laptop that lasts through a working day without power.",
     facts: [["18 hours", "battery"], ["1.24kg", "weight"], ["16GB", "memory"]],
     specs: [["Screen", "13.6-inch"], ["Memory", "16GB"], ["Battery", "Up to 18 hours"], ["Weight", "1.24kg"]] },
+  { slug: "macbook-pro-14", name: "MacBook Pro 14-inch", brand: "Apple", category: "gadgets", keywords: "laptop computer", price: 2950000, tint: stone,
+    colors: [{ name: "Silver", hex: "#dcdde0", ...shots("macbook-pro") }],
+    summary: "The fast one, for video, design and heavy work.",
+    facts: [["14-inch", "screen"], ["16GB", "memory"], ["512GB", "storage"]],
+    specs: [["Screen", "14-inch"], ["Memory", "16GB"], ["Storage", "512GB"]] },
   { slug: "dell-laptop", name: "14-inch laptop", brand: "Dell", category: "gadgets", keywords: "computer", price: 685000, tint: stone,
     colors: [{ name: "Graphite", hex: "#55585a", ...shots("dell-laptop") }],
     summary: "A dependable Windows laptop for school and office work.",
@@ -199,6 +204,11 @@ export const products: Product[] = [
     summary: "Hot food in minutes, with simple dials and a proper handle.",
     facts: [["20 litres", "capacity"], ["Dial", "controls"], ["Defrost", "setting"]],
     specs: [["Capacity", "20 litres"], ["Controls", "Dial"], ["Defrost", "Yes"]] },
+  { slug: "smart-tv-55", name: "55-inch smart TV", brand: "LG", category: "electronics", keywords: "television telly", price: 640000, tint: sand,
+    colors: [{ name: "Black", hex: "#1d1f20", ...shots("smart-tv-55") }],
+    summary: "A big, bright 4K screen for the parlour.",
+    facts: [["55-inch", "screen"], ["4K", "picture"], ["Wi-Fi", "built in"]],
+    specs: [["Screen", "55-inch"], ["Picture", "4K"], ["Connection", "Wi-Fi and HDMI"]] },
   { slug: "smart-tv-43", name: "43-inch smart TV", brand: "Hisense", category: "electronics", keywords: "television telly", price: 395000, tint: mint,
     colors: [{ name: "Black", hex: "#1f2021", ...shots("smart-tv") }],
     summary: "A 4K TV with streaming apps built in.",

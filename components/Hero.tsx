@@ -8,16 +8,16 @@ import { Photo } from "./Photo";
 type Item = [slug: string, height: number, extra?: { color?: string; front?: boolean }];
 const groups: { word: string; enter: "fan" | "power" | "drop" | "open" | "beat"; em: number; href: string; light: string; gap: number; tuck: number; items: Item[] }[] = [
   { word: "Phones", enter: "fan", em: 4.05, href: "/shop/phones", light: "#e0a94a", gap: -5, tuck: 12, items: [["galaxy-s25-ultra", 86], ["iphone-16-pro-max", 100], ["infinix-note-40-pro", 86]] },
-  { word: "Televisions", enter: "power", em: 5.85, href: "/shop/televisions", light: "#5a8cf0", gap: 2, tuck: 40, items: [["smart-tv-65", 84], ["smart-tv-43", 56]] },
+  { word: "Televisions", enter: "power", em: 5.85, href: "/shop/televisions", light: "#5a8cf0", gap: -22, tuck: 56, items: [["smart-tv-55", 66], ["smart-tv-65", 88, { front: true }], ["smart-tv-43", 56]] },
   { word: "Appliances", enter: "drop", em: 6.05, href: "/shop/appliances", light: "#1fc58a", gap: 2, tuck: -4, items: [["fridge-freezer", 93], ["washing-machine-7kg", 56], ["fridge-side-by-side", 100]] },
-  { word: "Laptops", enter: "open", em: 4.4, href: "/shop/laptops", light: "#5aa2f0", gap: -6, tuck: 24, items: [["dell-laptop", 76], ["macbook-air-13", 92]] },
+  { word: "Laptops", enter: "open", em: 4.4, href: "/shop/laptops", light: "#5aa2f0", gap: -14, tuck: 32, items: [["dell-laptop", 72], ["macbook-air-13", 94, { front: true }], ["macbook-pro-14", 74]] },
   { word: "Audio", enter: "beat", em: 3.2, href: "/shop/audio", light: "#e0a94a", gap: -16, tuck: 30, items: [["jbl-flip", 50, { color: "Red", front: true }], ["sony-wireless-headphones", 84], ["sony-wh-1000xm5", 100], ["jbl-flip", 40, { front: true }], ["galaxy-buds", 32, { front: true }]] },
 ];
 // Width divided by height of each cut-out, so a group can be sized to fit any screen.
 const shape: Record<string, number> = {
   "galaxy-s25-ultra": 1.023, "iphone-16-pro-max": 0.659, "infinix-note-40-pro": 0.499,
-  "smart-tv-65": 1.56, "smart-tv-43": 1.572, "fridge-freezer": 0.362, "washing-machine-7kg": 0.716, "fridge-side-by-side": 0.508,
-  "dell-laptop": 1.235, "macbook-air-13": 1.025, "jbl-flip": 1.908, "jbl-flip Red": 1.524, "sony-wh-1000xm5": 0.823, "sony-wireless-headphones": 1.006, "galaxy-buds": 0.957,
+  "smart-tv-65": 1.56, "smart-tv-43": 1.572, "smart-tv-55": 1.636, "fridge-freezer": 0.362, "washing-machine-7kg": 0.716, "fridge-side-by-side": 0.508,
+  "dell-laptop": 1.235, "macbook-air-13": 1.025, "macbook-pro-14": 1.37, "jbl-flip": 1.908, "jbl-flip Red": 1.524, "sony-wh-1000xm5": 0.823, "sony-wireless-headphones": 1.006, "galaxy-buds": 0.957,
 };
 const wide = ([slug, h, extra]: Item) => h * (shape[`${slug} ${extra?.color}`] ?? shape[slug]);
 const span = (items: Item[], gap: number) => items.reduce((sum, item) => sum + wide(item) + gap, -gap);

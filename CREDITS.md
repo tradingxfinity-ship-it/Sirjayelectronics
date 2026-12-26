@@ -47,7 +47,7 @@ Unsplash photo ids by file:
 - jackery2: photo-1678775884544-e4a0e76a217b
 - jblred: photo-1558537348-c0f8e733989d
 - jblhand: photo-1675523796635-d6e4d8a127b1
-- mac3: photo-1651241680016-cc9e407e7dc3
+- mac3 (macbook-pro): photo-1651241680016-cc9e407e7dc3
 - padtop: photo-1606171687430-ab21e12b3273
 - bank3: photo-1706275400998-7fc21c8cd8ed
 - s25front: photo-1738830251513-a7bfef4b53c6
@@ -71,3 +71,5 @@ Drawn for this site:
 - itel-power-tank: product photo supplied by the owner, saved from obejorcomputers.com. Permission to use it is not confirmed.
 
 Square photos in assets/squares are plain crops of the same originals listed above. The split AC, fridge-freezer and Bluetti squares are the cut-outs on a light background.
+
+smart-tv-55 is a mock-up: a television frame with the rooftops scene photo on its screen. Replace it with a real product photo.

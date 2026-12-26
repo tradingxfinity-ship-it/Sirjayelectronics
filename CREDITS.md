@@ -54,3 +54,10 @@ Unsplash photo ids by file:
 - scene-audio: photo-1607445996476-0480fc8744ea
 - scene-lagos: photo-1574612357719-5dd0a272afe2
 - scene-lagos2: photo-1569706971306-de5d78f6418e
+- washing-machine: photo-1626806787461-102c1bfaaea1
+- fridge-side-by-side: photo-1721613877687-c9099b698faa
+- fridge-freezer: photo-1721563927724-74b1a0ddef33
+- split-ac: photo-1759772238012-9d5ad59ae637
+- smart-tv-65: photo-1593784991251-92ded75ea290
+- microwave: photo-1652598944763-25ddce482e31
+- table-fan: photo-1565151443833-29bf2ba5dd8d

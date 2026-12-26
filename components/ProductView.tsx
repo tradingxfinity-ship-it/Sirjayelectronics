@@ -1,16 +1,18 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import { addToCart } from "@/lib/cart";
+import { addToCart, useCart } from "@/lib/cart";
 import { percentOff, type Product } from "@/lib/products";
 import { naira } from "@/lib/store-config";
 import { AddButton } from "./AddButton";
 import { DeliveryCheck } from "./DeliveryCheck";
 import { Photo } from "./Photo";
+import { CartIcon } from "./TabBar";
 
 export function ProductView({ product: p, extras }: { product: Product; extras: Product[] }) {
   const [color, setColor] = useState(p.colors[0]);
   const [option, setOption] = useState(p.options?.[0]);
+  const count = useCart().reduce((n, l) => n + l.qty, 0);
   const [zoom, setZoom] = useState(false);
   const price = p.price + (option?.add ?? 0);
   const add = () => addToCart({ slug: p.slug, color: color.name, option: option?.label, qty: 1 });
@@ -82,7 +84,7 @@ export function ProductView({ product: p, extras }: { product: Product; extras: 
           <dl className="specs">{p.specs.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
         </section>
         <section>
-          <h2>Goes well with it</h2>
+          <h2>{p.category === "electronics" ? "More for the house" : "Goes well with it"}</h2>
           <ul className="extras">
             {extras.map((e) => (
               <li key={e.slug}>
@@ -96,6 +98,7 @@ export function ProductView({ product: p, extras }: { product: Product; extras: 
       </div>
 
       <div className="buy-bar">
+        <Link href="/cart" className="bar-cart" aria-label={`Cart, ${count} ${count === 1 ? "item" : "items"}`}><CartIcon />{count > 0 && <span className="count">{count}</span>}</Link>
         <p><b>{naira(price)}</b><small>{[color.name, option?.label].filter(Boolean).join(", ")}</small></p>
         <button className="btn btn-gold" onClick={add}>Add to cart</button>
       </div>

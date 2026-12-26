@@ -4,6 +4,7 @@ import { AddButton } from "@/components/AddButton";
 import { Deals } from "@/components/Deals";
 import { DeliveryCheck } from "@/components/DeliveryCheck";
 import { Hero } from "@/components/Hero";
+import { Lineup } from "@/components/Lineup";
 import { Photo } from "@/components/Photo";
 import { PowerCheck } from "@/components/PowerCheck";
 import { ProductCard } from "@/components/ProductCard";
@@ -33,6 +34,7 @@ export default function Home() {
               <Link href={`/shop/${c.slug}`}>
                 <span className="tile-copy"><b>{c.name}</b>{c.blurb}</span>
                 <span className="tile-photo"><Photo product={getProduct(c.face)!} sizes="(max-width: 700px) 90vw, 620px" alt="" /></span>
+                {c.slug === "electronics" && <span className="tile-photo tile-photo-back"><Photo product={getProduct("fridge-side-by-side")!} sizes="320px" alt="" /></span>}
               </Link>
             </li>
           ))}
@@ -65,6 +67,7 @@ export default function Home() {
         <ul className="grid">{phones.map((p) => <ProductCard key={p.slug} product={p} />)}</ul>
       </section>
 
+      <Lineup />
       <PowerCheck />
 
       <section className="delivery">

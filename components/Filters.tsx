@@ -15,21 +15,21 @@ export function Filters({ query, brands }: { query: Query; brands: string[] }) {
   };
   return (
     <div className="filters" aria-busy={pending}>
-      <label>Brand
+      <label><span>Brand</span>
         <select value={query.brand ?? ""} onChange={(e) => set("brand", e.target.value)}>
           <option value="">All brands</option>
           {brands.map((b) => <option key={b}>{b}</option>)}
         </select>
       </label>
-      <label>Budget
+      <label><span>Budget</span>
         <select value={query.budget ?? ""} onChange={(e) => set("budget", e.target.value)}>
           <option value="">Any price</option>
           {budgets.map((b) => <option key={b.value} value={b.value}>{b.label}</option>)}
         </select>
       </label>
-      <label>Sort by
+      <label><span>Sort by</span>
         <select value={query.sort ?? ""} onChange={(e) => set("sort", e.target.value)}>
-          <option value="">Our order</option>
+          <option value="">Featured first</option>
           <option value="low">Lowest price</option>
           <option value="high">Highest price</option>
         </select>

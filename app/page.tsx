@@ -49,7 +49,7 @@ export default function Home() {
         <div className="wrap audio-in">
           <div>
             <h2>Headphones, speakers and earbuds</h2>
-            <Link href="/shop?q=audio" className="btn btn-line">Shop all audio</Link>
+            <Link href="/shop/audio" className="btn btn-line">Shop all audio</Link>
           </div>
           <ul className="audio-list">
             {audio.map((p) => (

@@ -42,6 +42,14 @@ export const categories: { slug: Category; name: string; blurb: string; face: st
   { slug: "electronics", name: "Electronics", blurb: "TVs, washing machines, fridges and ACs.", face: "washing-machine-7kg" },
 ];
 
+/** Smaller shop pages inside a category, such as /shop/televisions. */
+export const collections: { slug: string; name: string; blurb: string; face: string; items: string[] }[] = [
+  { slug: "televisions", name: "Televisions", blurb: "Smart TVs for the bedroom and the parlour.", face: "smart-tv-65", items: ["smart-tv-65", "smart-tv-43"] },
+  { slug: "appliances", name: "Appliances", blurb: "Washing machines, fridges, ACs, fans and microwaves.", face: "fridge-side-by-side", items: ["washing-machine-7kg", "fridge-side-by-side", "split-ac", "fridge-freezer", "microwave", "table-fan"] },
+  { slug: "laptops", name: "Laptops", blurb: "For work, school and everything after.", face: "macbook-air-13", items: ["macbook-air-13", "dell-laptop"] },
+  { slug: "audio", name: "Audio", blurb: "Headphones, speakers and earbuds.", face: "sony-wh-1000xm5", items: ["sony-wh-1000xm5", "jbl-flip", "galaxy-buds"] },
+];
+
 const shots = (file: string) => ({ image: `/squares/${file}.webp`, cutout: `/products/${file}.webp` });
 const mint = "#cfe9dc", sand = "#f1e2bd", sky = "#cfe0f3", blush = "#f3d6cd", stone = "#dfe3e0", lilac = "#dcd8f0";
 

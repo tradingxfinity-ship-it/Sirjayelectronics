@@ -8,10 +8,10 @@ import { Photo } from "./Photo";
 type Item = [slug: string, height: number, wideOnly?: boolean];
 const groups: { word: string; href: string; light: string; gap: number; tuck: number; items: Item[] }[] = [
   { word: "Phones", href: "/shop/phones", light: "#e0a94a", gap: -5, tuck: 12, items: [["iphone-16", 80, true], ["galaxy-s25-ultra", 86], ["iphone-16-pro-max", 100], ["infinix-note-40-pro", 86], ["tecno-spark-20-pro", 80, true]] },
-  { word: "Televisions", href: "/shop?q=television", light: "#5a8cf0", gap: 2, tuck: 40, items: [["smart-tv-65", 84], ["smart-tv-43", 56]] },
-  { word: "Appliances", href: "/shop/electronics", light: "#1fc58a", gap: 2, tuck: -4, items: [["table-fan", 48, true], ["fridge-freezer", 93], ["washing-machine-7kg", 56], ["fridge-side-by-side", 100], ["microwave", 25, true]] },
-  { word: "Laptops", href: "/shop?q=laptop", light: "#5aa2f0", gap: -6, tuck: 24, items: [["dell-laptop", 76], ["macbook-air-13", 92]] },
-  { word: "Audio", href: "/shop?q=audio", light: "#e0a94a", gap: 0, tuck: 10, items: [["jbl-flip", 46], ["sony-wh-1000xm5", 100], ["galaxy-buds", 44]] },
+  { word: "Televisions", href: "/shop/televisions", light: "#5a8cf0", gap: 2, tuck: 40, items: [["smart-tv-65", 84], ["smart-tv-43", 56]] },
+  { word: "Appliances", href: "/shop/appliances", light: "#1fc58a", gap: 2, tuck: -4, items: [["table-fan", 48, true], ["fridge-freezer", 93], ["washing-machine-7kg", 56], ["fridge-side-by-side", 100], ["microwave", 25, true]] },
+  { word: "Laptops", href: "/shop/laptops", light: "#5aa2f0", gap: -6, tuck: 24, items: [["dell-laptop", 76], ["macbook-air-13", 92]] },
+  { word: "Audio", href: "/shop/audio", light: "#e0a94a", gap: 0, tuck: 10, items: [["jbl-flip", 46], ["sony-wh-1000xm5", 100], ["galaxy-buds", 44]] },
 ];
 // Width divided by height of each cut-out, so a group can be sized to fit any screen.
 const shape: Record<string, number> = {
@@ -61,7 +61,7 @@ export function Hero() {
             <div className="hero-group">
               <div className="hero-row" style={{ "--wide": s.wide, "--narrow": s.narrow, "--gap": s.gap, "--tuck": s.tuck } as React.CSSProperties}>
                 {s.products.map(({ product, h, w, wideOnly }, n) => (
-                  <Link key={product.slug} href={`/product/${product.slug}`} aria-label={`${product.brand} ${product.name}`} data-wide-only={wideOnly} data-front={(s.products.length > 2 && h === 100) || undefined}
+                  <Link key={product.slug} href={s.href} tabIndex={n ? -1 : undefined} aria-hidden={n ? true : undefined} aria-label={`Shop ${s.word.toLowerCase()}`} data-wide-only={wideOnly} data-front={(s.products.length > 2 && h === 100) || undefined}
                     style={{ "--h": h, "--w": w, "--n": n } as React.CSSProperties}>
                     <Photo product={product} cutout sizes="(max-width: 700px) 60vw, 560px" priority={i === 0} alt="" />
                   </Link>

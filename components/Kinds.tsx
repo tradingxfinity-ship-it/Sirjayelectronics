@@ -29,7 +29,7 @@ export function Kinds() {
             {kinds.map((k, i) => <button key={k.name} aria-pressed={i === at} onClick={() => setAt(i)}>{k.name}</button>)}
           </div>
         </div>
-        <Shelf key={now.name} items={now.items} showBrand={now.brand} />
+        <Shelf key={now.name} items={now.items} showBrand={now.brand} boxed />
         <Link href={now.href} className="btn btn-line">{now.href === "/shop/gadgets" ? "Shop all gadgets" : now.href === "/shop/phones" ? "Shop all phones" : `Shop all ${now.name.replace("Home ", "")}`}</Link>
       </div>
     </section>

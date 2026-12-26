@@ -215,7 +215,21 @@ s { color: var(--muted); font-weight: 400; }
 .power .shelf a { min-height: 2.7em; }
 .shelf-add { position: relative; min-height: 40px; padding: 0 1rem; border: 0; border-radius: 99px; background: var(--add); color: var(--add-text); font-weight: 650; }
 .shelf-add:active { scale: .94; }
-@media (hover: hover) { .shelf li:hover a { text-decoration: underline; text-underline-offset: 4px; } }
+.shelf-boxed li { padding: .5rem .5rem .9rem; border-radius: 24px; background: #fff; color: var(--ink); }
+.shelf-boxed .shelf-photo { margin-bottom: .85rem; border-radius: 17px; }
+.shelf-boxed .shelf-photo .photo { transition: transform .55s var(--ease); }
+.shelf-boxed a, .shelf-boxed small, .shelf-boxed p { margin-inline: .5rem; }
+.shelf-boxed small { margin-top: 0; font-size: .875rem; color: #56645d; opacity: 1; }
+.shelf-boxed p { padding-top: .5rem; }
+.shelf-boxed b { font-size: 1.125rem; letter-spacing: -.01em; }
+.shelf-boxed .shelf-add { flex: none; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; }
+.shelf-boxed .shelf-add::before { content: ""; position: absolute; inset: -4px; }
+.shelf-add svg { width: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+@media (min-width: 641px) and (max-width: 960px) {
+  .shelf-boxed { justify-content: flex-start; margin-inline: -4vw; padding-inline: 4vw; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: 4vw; scrollbar-width: none; }
+  .shelf-boxed li { flex: 1 0 210px; scroll-snap-align: start; }
+}
+@media (hover: hover) { .shelf-boxed li:hover .photo { transform: scale(1.05); } .shelf li:hover a { text-decoration: underline; text-underline-offset: 4px; } }
 
 /* Kinds of product */
 .kinds { padding-block: clamp(2.5rem, 5vw, 4.25rem); color: #fff; background: radial-gradient(55% 60% at 50% 48%, #00694a, var(--night)); }
@@ -430,6 +444,12 @@ legend b { color: var(--ink); font-weight: 600; }
   .loads { flex-wrap: nowrap; margin-inline: -1rem; padding: 2px 1rem; overflow-x: auto; scrollbar-width: none; }
   .loads label { flex: none; white-space: nowrap; }
   .shelf-add { padding-inline: .8rem; }
+  .shelf-boxed { gap: .7rem; }
+  .shelf-boxed li { width: 47vw; padding: .4rem .4rem .7rem; border-radius: 20px; }
+  .shelf-boxed .shelf-photo { margin-bottom: .7rem; border-radius: 15px; }
+  .shelf-boxed a, .shelf-boxed small, .shelf-boxed p { margin-inline: .4rem; }
+  .shelf-boxed a { font-size: 1rem; }
+  .shelf-boxed b { font-size: 1.0625rem; }
   .kinds .wrap > .btn { margin-top: 1.5rem; }
   .audio-photo { object-position: 53% 30%; }
   .banner-in { min-height: 210px; }

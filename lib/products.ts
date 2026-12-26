@@ -197,7 +197,7 @@ export const products: Product[] = [
     facts: [["1,534Wh", "capacity"], ["1,800W", "output"], ["Solar", "charging"]],
     specs: [["Capacity", "1,534Wh"], ["Output", "1,800W"], ["Ports", "AC, USB-A and USB-C"], ["Charging", "Wall, car or solar"]] },
   { slug: "itel-power-tank", name: "Power Tank power station", brand: "itel", category: "electronics", keywords: "inverter generator battery backup", price: 450000, tint: mint,
-    colors: [{ name: "White", hex: "#f1f3f4", ...shots("itel-power-tank") }],
+    colors: [{ name: "White", hex: "#f1f3f4", image: "/squares/itel-power-tank.webp" }],
     summary: "Home backup for lights, fan, TV and Wi-Fi.",
     facts: [["1,000Wh", "capacity"], ["500W", "output"], ["Solar", "charging"]],
     specs: [["Capacity", "1,000Wh"], ["Output", "500W"], ["Battery", "LiFePO4"], ["Charging", "Wall or solar"]] },

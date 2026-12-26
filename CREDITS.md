@@ -68,6 +68,6 @@ From Wikimedia Commons:
 
 Drawn for this site:
 
-- itel-power-tank: a stand-in drawing, not the real product's looks. Replace it with a photo.
+- itel-power-tank: product photo supplied by the owner, saved from obejorcomputers.com. Permission to use it is not confirmed.
 
-Square photos in assets/squares are plain crops of the same originals listed above. The split AC, fridge-freezer, itel and Bluetti squares are the cut-outs on a light background.
+Square photos in assets/squares are plain crops of the same originals listed above. The split AC, fridge-freezer and Bluetti squares are the cut-outs on a light background.

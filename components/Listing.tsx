@@ -12,6 +12,7 @@ export function Listing({ title, blurb, list, raw, base, face }: { title: string
   const query: Query = { q: one(raw.q), brand: one(raw.brand), budget: one(raw.budget), sort: one(raw.sort) };
   const shown = filterProducts(list, query);
   const brands = [...new Set(list.map((p) => p.brand))].sort();
+  const star = query.q && shown.length ? shown.find((p) => p.colors[0].cutout) : face;
   return (
     <main>
       <div className="banner">
@@ -20,7 +21,7 @@ export function Listing({ title, blurb, list, raw, base, face }: { title: string
           <h1>{query.q ? `Results for “${query.q}”` : title}</h1>
           {blurb && !query.q && <p className="lede">{blurb}</p>}
           </div>
-          <span className="banner-photo"><Photo product={query.q && shown[0] ? shown[0] : face} cutout sizes="420px" priority alt="" /></span>
+          {star && <span className="banner-photo"><Photo product={star} cutout sizes="420px" priority alt="" /></span>}
         </div>
       </div>
       <div className="wrap page">

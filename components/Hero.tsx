@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { pick } from "@/lib/products";
 import { Photo } from "./Photo";
 
@@ -31,7 +31,6 @@ export function Hero() {
   const [at, setAt] = useState(0);
   const [playing, setPlaying] = useState(true);
   const [held, setHeld] = useState(false);
-  const stage = useRef<HTMLElement>(null);
 
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(false);
@@ -42,16 +41,9 @@ export function Hero() {
     return () => clearTimeout(t);
   }, [at, playing, held]);
 
-  function tilt(e: React.PointerEvent) {
-    if (e.pointerType !== "mouse" || !stage.current) return;
-    const r = stage.current.getBoundingClientRect();
-    stage.current.style.setProperty("--px", String((e.clientX - r.left) / r.width - 0.5));
-    stage.current.style.setProperty("--py", String((e.clientY - r.top) / r.height - 0.5));
-  }
-
   const now = slides[at];
   return (
-    <section className="hero" ref={stage} onPointerMove={tilt} style={{ "--light": now.light } as React.CSSProperties}
+    <section className="hero" style={{ "--light": now.light } as React.CSSProperties}
       onMouseEnter={() => setHeld(true)} onMouseLeave={() => setHeld(false)} onFocus={() => setHeld(true)} onBlur={() => setHeld(false)}>
       <div className="hero-light" aria-hidden="true" />
       <div className="hero-stage">

@@ -27,7 +27,7 @@ Unsplash photo ids by file:
 - redmi: photo-1621330396173-e41b1cafd17f
 - bank: photo-1706275399494-fb26bbc5da63
 - case: photo-1791270775913-bfdec4bd79c8
-- sony5: photo-1612858249816-5a91a9fb9886
+- sony5 (sony-navy): photo-1612858249816-5a91a9fb9886
 - watch: photo-1546868871-7041f2a55e12
 - jbl2: photo-1564424224827-cd24b8915874
 - mac: photo-1611186871348-b1ce696e52c9

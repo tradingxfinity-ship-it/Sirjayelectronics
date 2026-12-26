@@ -33,8 +33,8 @@ export default function Home() {
             <li key={c.slug} className={`tile tile-${c.slug}`}>
               <Link href={`/shop/${c.slug}`}>
                 <span className="tile-copy"><b>{c.name}</b>{c.blurb}</span>
-                <span className="tile-photo"><Photo product={getProduct(c.face)!} sizes="(max-width: 700px) 90vw, 620px" alt="" /></span>
-                {c.slug === "electronics" && <span className="tile-photo tile-photo-back"><Photo product={getProduct("fridge-side-by-side")!} sizes="320px" alt="" /></span>}
+                <span className="tile-photo"><Photo product={getProduct(c.face)!} cutout sizes="(max-width: 700px) 90vw, 620px" alt="" /></span>
+                {c.slug === "electronics" && <span className="tile-photo tile-photo-back"><Photo product={getProduct("fridge-side-by-side")!} cutout sizes="320px" alt="" /></span>}
               </Link>
             </li>
           ))}

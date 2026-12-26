@@ -20,7 +20,7 @@ export function Listing({ title, blurb, list, raw, base, face }: { title: string
           <h1>{query.q ? `Results for “${query.q}”` : title}</h1>
           {blurb && !query.q && <p className="lede">{blurb}</p>}
           </div>
-          <span className="banner-photo"><Photo product={query.q && shown[0] ? shown[0] : face} sizes="420px" priority alt="" /></span>
+          <span className="banner-photo"><Photo product={query.q && shown[0] ? shown[0] : face} cutout sizes="420px" priority alt="" /></span>
         </div>
       </div>
       <div className="wrap page">

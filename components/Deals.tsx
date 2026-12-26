@@ -23,8 +23,8 @@ export function Deals() {
       <ul className="rail" ref={rail}>
         {deals.map((p) => (
           <li key={p.slug} className="deal">
+            <span className="deal-photo"><Photo product={p} sizes="(max-width: 640px) 75vw, 320px" alt="" /></span>
             <span className="deal-off" aria-hidden="true">−{percentOff(p)}%</span>
-            <span className="deal-photo"><Photo product={p} sizes="(max-width: 640px) 75vw, 400px" alt="" /></span>
             <div className="deal-foot">
               <p>
                 <Link href={`/product/${p.slug}`}>{p.brand} {p.name}</Link>

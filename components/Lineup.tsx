@@ -32,7 +32,7 @@ export function Lineup() {
             return (
               <li key={slug} data-shelf={shelf} data-wall={y > 0 || undefined} style={{ "--x": x, "--y": y, "--w": w, "--h": h } as React.CSSProperties}>
                 <Link href={`/product/${slug}`}>
-                  <span className="room-photo"><Photo product={p} sizes={`${w * 3}px`} alt="" /></span>
+                  <span className="room-photo"><Photo product={p} cutout sizes={`${w * 3}px`} alt="" /></span>
                   <span className="room-tag">{p.name}<b>{naira(p.price)}</b></span>
                 </Link>
               </li>

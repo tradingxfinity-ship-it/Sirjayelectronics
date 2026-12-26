@@ -37,7 +37,7 @@ export function Hero() {
   }, []);
   useEffect(() => {
     if (!playing || held) return;
-    const t = setTimeout(() => setAt((n) => (n + 1) % slides.length), 5500);
+    const t = setTimeout(() => setAt((n) => (n + 1) % slides.length), 3500);
     return () => clearTimeout(t);
   }, [at, playing, held]);
 

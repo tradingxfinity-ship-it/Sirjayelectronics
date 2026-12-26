@@ -1,14 +1,16 @@
 "use client";
-import Link from "next/link";
 import { useState } from "react";
 import { getProduct } from "@/lib/products";
-import { naira } from "@/lib/store-config";
-import { AddButton } from "./AddButton";
-import { Photo } from "./Photo";
+import { Shelf } from "./Shelf";
 
-const station = getProduct("power-station-1500")!;
-const CAPACITY_WH = 1534;
+const stations = [
+  { slug: "bluetti-ac50p", wh: 504 },
+  { slug: "itel-power-tank", wh: 1000 },
+  { slug: "power-station-1500", wh: 1534 },
+  { slug: "bluetti-ac200pl", wh: 2304 },
+].map((s) => ({ ...s, product: getProduct(s.slug)! }));
 const EFFICIENCY = 0.85; // typical loss when turning battery power into AC
+// All of these together stay under the smallest station's 500W limit.
 const loads = [
   { id: "wifi", name: "Wi-Fi router", watts: 10 },
   { id: "bulbs", name: "4 LED bulbs", watts: 36 },
@@ -18,40 +20,34 @@ const loads = [
   { id: "fridge", name: "Small fridge", watts: 100 },
 ];
 
+/** Compares how long each power station lasts. The whole section goes dark with the switch. */
 export function PowerCheck() {
   const [light, setLight] = useState(true);
   const [on, setOn] = useState(["wifi", "bulbs", "fan"]);
   const watts = loads.filter((l) => on.includes(l.id)).reduce((n, l) => n + l.watts, 0);
-  const hours = watts ? Math.floor((CAPACITY_WH * EFFICIENCY) / watts) : 0;
+  const hours = (wh: number) => Math.floor((wh * EFFICIENCY) / watts);
   return (
     <section className="power" data-dark={!light || undefined}>
-      <div className="wrap power-grid">
-        <div className="power-copy">
+      <div className="wrap">
+        <div className="section-head">
           <h2>{light ? "What happens when the light goes?" : "You carry on."}</h2>
           <button role="switch" aria-checked={light} aria-label="Mains power" className="mains" onClick={() => setLight(!light)}>
-            <span className="mains-knob" /><span>{light ? "Take the light" : "Bring it back"}</span>
+            <span>{light ? "Take the light" : "Bring it back"}</span><span className="mains-knob" />
           </button>
-          <fieldset>
-            <legend>What do you need to keep running?</legend>
-            <div className="loads">
-              {loads.map((l) => (
-                <label key={l.id}>
-                  <input type="checkbox" checked={on.includes(l.id)} onChange={() => setOn(on.includes(l.id) ? on.filter((x) => x !== l.id) : [...on, l.id])} />
-                  <span>{l.name}<small>{l.watts}W</small></span>
-                </label>
-              ))}
-            </div>
-          </fieldset>
         </div>
-        <div className="power-stage">
-          <p className="power-hours" aria-live="polite">{watts ? <><b>{hours}</b> hours</> : "Pick something to power"}</p>
-          <span className="power-photo"><Photo product={station} sizes="(max-width: 900px) 90vw, 620px" /></span>
-          <div className="power-buy">
-            <p><Link href={`/product/${station.slug}`}>{station.brand} {station.name}</Link><b>{naira(station.price)}</b></p>
-            <AddButton product={station} className="btn btn-gold">Add to cart</AddButton>
+        <fieldset>
+          <legend>Pick what you need to keep running, and see how long each one lasts.</legend>
+          <div className="loads">
+            {loads.map((l) => (
+              <label key={l.id}>
+                <input type="checkbox" checked={on.includes(l.id)} onChange={() => setOn(on.includes(l.id) ? on.filter((x) => x !== l.id) : [...on, l.id])} />
+                <span>{l.name}<small>{l.watts}W</small></span>
+              </label>
+            ))}
           </div>
-          <p className="power-note">Estimate from its 1,534Wh battery. Real use varies with each appliance.</p>
-        </div>
+        </fieldset>
+        <Shelf showBrand items={stations.map(({ product, wh }) => ({ product, note: <small className="hours">{watts ? <><b>{hours(wh)}</b>{hours(wh) === 1 ? "hour" : "hours"}</> : <><b>0</b>Nothing picked</>}</small> }))} />
+        <p className="power-note">Estimates from each battery’s size. Real use varies. Bluetti photos adapted from <a href="https://commons.wikimedia.org/wiki/File:BLUETTI_2026-08-12.jpg">P1898</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
       </div>
     </section>
   );

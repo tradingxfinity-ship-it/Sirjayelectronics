@@ -1,6 +1,6 @@
 # Photo credits
 
-All photos come from Unsplash and are used under the Unsplash License (https://unsplash.com/license), which allows free commercial use.
+Except where listed at the end, photos come from Unsplash and are used under the Unsplash License (https://unsplash.com/license), which allows free commercial use.
 They are stand-ins. Replace them with the client's own product photos before launch: brand names and logos shown in them belong to their owners.
 
 Unsplash photo ids by file:
@@ -61,3 +61,11 @@ Unsplash photo ids by file:
 - smart-tv-65: photo-1593784991251-92ded75ea290
 - microwave: photo-1652598944763-25ddce482e31
 - table-fan: photo-1565151443833-29bf2ba5dd8d
+
+From Wikimedia Commons:
+
+- bluetti-ac50p, bluetti-ac200pl: cut out and brightened from "BLUETTI 2026-08-12.jpg" by P1898, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), https://commons.wikimedia.org/wiki/File:BLUETTI_2026-08-12.jpg. This licence needs the credit shown on the site while the photos are used.
+
+Drawn for this site:
+
+- itel-power-tank: a stand-in drawing, not the real product's looks. Replace it with a photo.

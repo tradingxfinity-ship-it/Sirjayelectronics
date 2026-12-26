@@ -4,16 +4,16 @@ import { AddButton } from "@/components/AddButton";
 import { Deals } from "@/components/Deals";
 import { DeliveryCheck } from "@/components/DeliveryCheck";
 import { Hero } from "@/components/Hero";
+import { Kinds } from "@/components/Kinds";
 import { Lineup } from "@/components/Lineup";
 import { Photo } from "@/components/Photo";
 import { PowerCheck } from "@/components/PowerCheck";
 import { ProductCard } from "@/components/ProductCard";
-import { Spotlight } from "@/components/Spotlight";
 import { categories, getProduct, pick } from "@/lib/products";
 import { naira } from "@/lib/store-config";
 
 const phones = pick("iphone-16", "pixel-9-pro-xl", "xiaomi-15", "tecno-spark-20-pro");
-const xm5 = getProduct("sony-wh-1000xm5")!;
+const audio = pick("sony-wh-1000xm5", "jbl-flip", "galaxy-buds");
 
 const phoneBudgets = [
   { href: "/shop/phones?budget=100k-300k", label: "₦100,000 to ₦300,000" },
@@ -41,21 +41,25 @@ export default function Home() {
         </ul>
       </section>
 
-      <Spotlight />
+      <Kinds />
       <Deals />
 
       <section className="audio">
         <Image src="/scenes/audio.webp" alt="A woman with short blue hair listening to music on black over-ear headphones" fill sizes="100vw" className="audio-photo" />
         <div className="wrap audio-in">
           <div>
-            <h2>Your music. Nobody’s generator.</h2>
-            <p>Noise cancelling that turns the street down and leaves the song alone.</p>
+            <h2>Headphones, speakers and earbuds</h2>
+            <Link href="/shop?q=audio" className="btn btn-line">Shop all audio</Link>
           </div>
-          <div className="audio-card">
-            <span><Photo product={xm5} sizes="110px" alt="" /></span>
-            <p><Link href={`/product/${xm5.slug}`}>{xm5.brand} {xm5.name}</Link><b>{naira(xm5.price)}</b></p>
-            <AddButton product={xm5} className="btn btn-gold">Add</AddButton>
-          </div>
+          <ul className="audio-list">
+            {audio.map((p) => (
+              <li key={p.slug} className="audio-card">
+                <span><Photo product={p} sizes="110px" alt="" /></span>
+                <p><Link href={`/product/${p.slug}`}>{p.brand} {p.name}</Link><b>{naira(p.price)}</b></p>
+                <AddButton product={p} className="btn btn-gold">Add</AddButton>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

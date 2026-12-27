@@ -22,7 +22,7 @@ export default async function ProductPage({ params }: Props) {
     .filter((o) => o.category === p.category && o.slug !== p.slug)
     .sort((a, b) => Math.abs(a.price - p.price) - Math.abs(b.price - p.price))
     .slice(0, 4);
-  const extras = pick(...(p.category === "phones" ? ["fast-charger-67w", "power-bank-10000", "galaxy-buds"] : p.category === "electronics" ? ["jackery-explorer-2000", "split-ac", "microwave", "table-fan"] : p.category === "accessories" ? ["iphone-16", "galaxy-buds", "power-bank-10000"] : ["usb-c-cable", "power-bank-10000", "fast-charger-67w"])).filter((o) => o.slug !== p.slug).slice(0, 3);
+  const extras = pick(...(p.category === "phones" ? ["fast-charger-67w", "power-bank-10000", "oraimo-spacebuds-2"] : p.category === "electronics" ? ["jackery-explorer-2000", "split-ac", "microwave", "table-fan"] : p.category === "accessories" ? ["iphone-16", "oraimo-spacebuds-2", "power-bank-10000"] : ["usb-c-cable", "power-bank-10000", "fast-charger-67w"])).filter((o) => o.slug !== p.slug).slice(0, 3);
   return (
     <main className="wrap page product-page">
       <nav aria-label="Breadcrumb" className="crumbs"><Link href="/shop">Shop all</Link><span aria-hidden="true">/</span><Link href={`/shop/${category.slug}`}>{category.name}</Link></nav>

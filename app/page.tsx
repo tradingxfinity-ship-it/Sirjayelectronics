@@ -13,7 +13,7 @@ import { categories, getProduct, pick } from "@/lib/products";
 import { naira } from "@/lib/store-config";
 
 const phones = pick("iphone-16", "pixel-9-pro-xl", "xiaomi-15", "tecno-spark-20-pro");
-const audio = pick("sony-wh-1000xm5", "jbl-flip", "galaxy-buds");
+const audio = pick("oraimo-boompop-pro", "oraimo-spacebox-active", "oraimo-spacebuds-2");
 
 const phoneBudgets = [
   { href: "/shop/phones?budget=100k-300k", label: "₦100,000 to ₦300,000" },

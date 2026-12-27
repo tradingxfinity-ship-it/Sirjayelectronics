@@ -271,9 +271,9 @@ select { appearance: none; padding-right: 2.6rem; background: #fff url("data:ima
 .banner h1 { font-size: clamp(2rem, 4.2vw, 3.25rem); font-weight: 850; overflow-wrap: anywhere; }
 .banner .lede { margin-top: .9rem; color: #d3ebe0; }
 .banner-in > div:first-child { padding-block: 1.75rem; }
-/* Products standing on the bottom edge of the banner; --s is one step of the 240 by 100 scene. */
+/* Products cut off by the bottom edge of the banner; --s is one step of the 240 by 94 scene. */
 .scene { container-type: inline-size; align-self: end; margin-top: 1.25rem; }
-.scene > div { --s: calc(100cqw / 240); position: relative; height: calc(100 * var(--s)); }
+.scene > div { --s: calc(100cqw / 240); position: relative; height: calc(94 * var(--s)); }
 .scene span { position: absolute; left: calc(var(--x) * var(--s)); bottom: calc(var(--up) * var(--s)); height: calc(var(--h) * var(--s)); translate: -50% 0; rotate: var(--turn); filter: drop-shadow(0 8px 12px rgba(0,20,12,.4)); }
 .scene img { width: auto; height: 100%; max-width: none; }
 @media (prefers-reduced-motion: no-preference) { .scene img { animation: scene-in .5s calc(var(--n) * 45ms) var(--ease) backwards; } @keyframes scene-in { from { opacity: 0; transform: translateY(16%); } } }

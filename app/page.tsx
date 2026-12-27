@@ -7,7 +7,7 @@ import { Hero } from "@/components/Hero";
 import { Kinds } from "@/components/Kinds";
 import { Lineup } from "@/components/Lineup";
 import { Photo } from "@/components/Photo";
-import { PowerCheck } from "@/components/PowerCheck";
+import { PowerStations } from "@/components/PowerStations";
 import { ProductCard } from "@/components/ProductCard";
 import { categories, getProduct, pick } from "@/lib/products";
 import { naira } from "@/lib/store-config";
@@ -72,7 +72,7 @@ export default function Home() {
       </section>
 
       <Lineup />
-      <PowerCheck />
+      <PowerStations />
 
       <section className="delivery">
         <Image src="/scenes/night-road.webp" alt="" fill sizes="100vw" className="delivery-photo" />

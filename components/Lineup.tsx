@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { getProduct } from "@/lib/products";
 import { naira } from "@/lib/store-config";
 import { Photo } from "./Photo";
@@ -36,6 +36,20 @@ const totals = rooms.map((r) => r.items.reduce((n, i) => n + getProduct(i.slug)!
 /** Appliances for a whole house at three budgets, drawn to scale. Swipes sideways on phones. */
 export function Lineup() {
   const [at, setAt] = useState(0);
+  const scroller = useRef<HTMLDivElement>(null);
+  // Which sides still have products out of sight.
+  const [more, setMore] = useState({ left: false, right: true });
+  const look = () => {
+    const el = scroller.current;
+    if (el) setMore({ left: el.scrollLeft > 8, right: el.scrollLeft + el.clientWidth < el.scrollWidth - 8 });
+  };
+  useEffect(() => {
+    look();
+    const watch = new ResizeObserver(look);
+    watch.observe(scroller.current!);
+    return () => watch.disconnect();
+  }, [at]);
+  const move = (dir: number) => scroller.current?.scrollBy({ left: dir * scroller.current.clientWidth * 0.75, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   return (
     <section className="lineup" aria-labelledby="lineup-title">
       <div className="wrap section-head">
@@ -48,7 +62,12 @@ export function Lineup() {
           {rooms.map((r, i) => <button key={r.name} aria-pressed={i === at} onClick={() => setAt(i)}>{r.name}<small>{naira(totals[i])}</small></button>)}
         </div>
       </div>
-      <div key={at} className="room-scroll" tabIndex={0} role="group" aria-label={`${rooms[at].name} appliances`}>
+      <div className="wrap swipe-hint" hidden={!more.left && !more.right}>
+        <span>Swipe to see all five</span>
+        <button onClick={() => move(-1)} disabled={!more.left} aria-label="Previous appliances"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" /></svg></button>
+        <button onClick={() => move(1)} disabled={!more.right} data-nudge={!more.left || undefined} aria-label="More appliances"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6" /></svg></button>
+      </div>
+      <div key={at} ref={scroller} onScroll={look} data-left={more.left || undefined} data-right={more.right || undefined} className="room-scroll" tabIndex={0} role="group" aria-label={`${rooms[at].name} appliances`}>
         <ul className="room" style={{ "--end": Math.max(...rooms[at].items.map((i) => i.at[0] + i.at[2])), "--top": Math.max(...rooms[at].items.map((i) => i.at[1] + i.at[3])) } as React.CSSProperties}>
           {rooms[at].items.map(({ slug, at: [x, y, w, h], shelf }) => {
             const p = getProduct(slug)!;

@@ -82,6 +82,8 @@ s { color: var(--muted); font-weight: 400; }
 .hero-light { position: absolute; left: 50%; top: 40%; width: min(120vw, 800px); aspect-ratio: 1; translate: -50% -50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--light) 78%, transparent), color-mix(in srgb, var(--light) 25%, transparent) 45%, transparent 75%); }
 .hero-stage { position: absolute; inset: 0 0 160px; }
 .hero-row a[data-front] { z-index: 1; }
+/* Stands nearer than the product behind it, so it sits a little lower too. */
+.hero-row > a[data-over] { margin-left: calc((var(--gap) * .5 - var(--over)) * var(--u)); translate: 0 calc(5 * var(--u)); }
 /* The word gets its own row, so products can never cover it. */
 .hero-slide { position: absolute; inset: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); visibility: hidden; transition: visibility 0s .3s; }
 .hero-slide[data-on] { visibility: visible; transition: none; }
@@ -595,6 +597,7 @@ legend b { color: var(--ink); font-weight: 600; }
   .hero-group { margin-bottom: 1rem; }
   .hero-row { --u: min(1cqh, 92cqw / var(--narrow)); }
   .hero-row a { margin-inline: calc(var(--tuck) * -.5 * var(--u)); }
+  .hero-row > a[data-over] { margin-left: calc((var(--tuck) * -.5 - var(--over)) * var(--u)); }
 
   .section { padding-block: 2.5rem; }
 

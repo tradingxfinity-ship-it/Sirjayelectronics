@@ -9,7 +9,7 @@ type Item = [slug: string, height: number, extra?: { color?: string; front?: boo
 const groups: { word: string; enter: "fan" | "power" | "drop" | "open" | "beat"; em: number; href: string; light: string; gap: number; tuck: number; fan?: number; items: Item[] }[] = [
   { word: "Phones", enter: "fan", em: 4.05, href: "/shop/phones", light: "#e0a94a", gap: 0, tuck: 0, fan: 164, items: [["tecno-spark-20-pro", 82, { tilt: 5 }], ["pixel-9-pro-xl", 82, { tilt: 2.4 }], ["iphone-17-pro-max", 82], ["infinix-note-40-pro", 82, { tilt: 3.5 }], ["galaxy-s25-ultra", 82, { cutout: "/products/galaxy-s25-ultra-front.webp" }]] },
   { word: "Televisions", enter: "power", em: 5.85, href: "/shop/televisions", light: "#5a8cf0", gap: -22, tuck: 56, items: [["smart-tv-55", 66], ["smart-tv-65", 88, { front: true }], ["smart-tv-43", 56]] },
-  { word: "Appliances", enter: "drop", em: 6.05, href: "/shop/appliances", light: "#1fc58a", gap: 2, tuck: -4, items: [["fridge-freezer", 93], ["washing-machine-7kg", 56], ["fridge-side-by-side", 100]] },
+  { word: "Electronics", enter: "drop", em: 5.85, href: "/shop/electronics", light: "#1fc58a", gap: 2, tuck: -4, items: [["fridge-freezer", 93], ["washing-machine-7kg", 56], ["fridge-side-by-side", 100]] },
   { word: "Laptops", enter: "open", em: 4.4, href: "/shop/laptops", light: "#5aa2f0", gap: -14, tuck: 32, items: [["dell-laptop", 72], ["macbook-air-13", 94, { front: true }], ["macbook-pro-14", 74]] },
   { word: "Audio", enter: "beat", em: 3.2, href: "/shop/audio", light: "#e0a94a", gap: -12, tuck: 14, items: [["oraimo-spacebuds-fit", 46, { front: true }], ["oraimo-boompop-air", 84], ["oraimo-spacebox-max", 100, { front: true }], ["oraimo-boompop-pro", 82], ["oraimo-spacebuds-2", 54, { front: true }]] },
 ];

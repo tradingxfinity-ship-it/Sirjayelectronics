@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import { deliveryState, lineId, MAX_QTY, putBack, setQty, subtotal, unitPrice, useCart, useReady, type Line } from "@/lib/cart";
+import { clearCart, deliveryState, lineId, MAX_QTY, putBack, setQty, subtotal, unitPrice, useCart, useReady, type Line } from "@/lib/cart";
 import { categories, getProduct, pick, products, type Category } from "@/lib/products";
 import { deliveryFor, naira, states } from "@/lib/store-config";
 import { BannerScene } from "./BannerScene";
@@ -31,6 +31,8 @@ const starts: Record<Category, { face: string; tint: string }> = {
   gadgets: { face: "dualsense", tint: "#f1e2bd" },
   electronics: { face: "firman-generator", tint: "#cfe0f3" },
 };
+
+const bin = <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 5.5h13M8 5V3.2h4V5M5.2 5.5l.7 11.3h8.2l.7-11.3M8.4 8.8v4.8M11.6 8.8v4.8" /></svg>;
 
 export function EmptyCart({ children }: { children?: React.ReactNode }) {
   return (
@@ -69,15 +71,15 @@ export function CartView() {
   const lines = useCart();
   const ready = useReady();
   const [state, setState] = useState(deliveryState.get);
-  const [removed, setRemoved] = useState<{ line: Line; at: number } | null>(null);
+  const [removed, setRemoved] = useState<{ lines: Line[]; at: number; note: string } | null>(null);
 
   if (!ready) return <main><div className="banner cart-top"><div className="wrap"><h1>Your cart</h1></div></div><div className="loading" /></main>;
 
   // Shown until something else is removed, so a slip of the thumb is easy to fix.
-  const undo = removed && !lines.some((l) => lineId(l) === lineId(removed.line)) && (
+  const undo = removed?.lines.some((r) => !lines.some((l) => lineId(l) === lineId(r))) && (
     <p className="cart-undo" role="status">
-      <span>{getProduct(removed.line.slug)!.name} removed</span>
-      <button onClick={() => { putBack(removed.line, removed.at); setRemoved(null); }}>Undo</button>
+      <span>{removed.note}</span>
+      <button onClick={() => { putBack(removed.lines, removed.at); setRemoved(null); }}>Undo</button>
     </p>
   );
   if (!lines.length) return <EmptyCart>{undo}</EmptyCart>;
@@ -91,7 +93,10 @@ export function CartView() {
   return (
     <main>
       <div className="banner cart-top">
-        <div className="wrap"><h1>Your cart</h1><p>{count} {count === 1 ? "item" : "items"}</p></div>
+        <div className="wrap">
+          <h1>Your cart</h1>
+          <button className="cart-clear" onClick={() => { setRemoved({ lines, at: 0, note: "Cart cleared" }); clearCart(); scrollTo({ top: 0 }); }}>{bin}Clear cart</button>
+        </div>
       </div>
       <div className="wrap cart">
         <div className="cart-main">
@@ -117,8 +122,8 @@ export function CartView() {
                       <span aria-live="polite">{l.qty}</span>
                       <button onClick={() => setQty(id, l.qty + 1)} disabled={l.qty === MAX_QTY} aria-label={`One more ${p.name}`}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4.5v11M4.5 10h11" /></svg></button>
                     </div>
-                    <button className="cart-remove" onClick={() => { setRemoved({ line: l, at }); setQty(id, 0); }} aria-label={`Remove ${p.name}`}>
-                      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 5.5h13M8 5V3.2h4V5M5.2 5.5l.7 11.3h8.2l.7-11.3M8.4 8.8v4.8M11.6 8.8v4.8" /></svg>Remove
+                    <button className="cart-remove" onClick={() => { setRemoved({ lines: [l], at, note: `${p.name} removed` }); setQty(id, 0); }} aria-label={`Remove ${p.name}`}>
+                      {bin}Remove
                     </button>
                   </div>
                 </li>
@@ -136,7 +141,7 @@ export function CartView() {
             </select>
           </label>
           <dl aria-live="polite">
-            <div><dt>Subtotal</dt><dd>{naira(goods)}</dd></div>
+            <div><dt>Subtotal, {count} {count === 1 ? "item" : "items"}</dt><dd>{naira(goods)}</dd></div>
             <div><dt>Delivery{delivery && <small>{delivery.days}</small>}</dt><dd>{delivery ? naira(delivery.fee) : "Choose a state"}</dd></div>
             <div className="total"><dt>Total</dt><dd>{naira(total)}</dd></div>
           </dl>

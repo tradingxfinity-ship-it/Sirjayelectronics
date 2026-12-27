@@ -583,12 +583,13 @@ legend b { color: var(--ink); font-weight: 600; }
   .header nav a { padding-block: .7rem; }
 
   /* First screen: the word sits above the product, where it can be read */
-  .hero { height: 430px; min-height: 0; }
+  /* Fills the screen between the header (164px) and the bottom menu (64px), whatever the phone. */
+  .hero { height: clamp(400px, calc(100svh - 228px - env(safe-area-inset-bottom)), 760px); min-height: 0; }
   .hero-stage { inset: 0 0 132px; }
   .hero-foot { gap: .4rem; padding-block: 1rem .5rem; }
-  .hero-word { padding-top: 1.5rem; font-size: min((100vw - 2rem) / var(--em), 3.5rem); }
-  .hero-group { margin-bottom: 1rem; }
-  .hero-row { --u: min(1cqh, 92cqw / var(--narrow)); }
+  .hero-word { padding-top: 1.5rem; font-size: min((100vw - 2rem) / var(--em), 3.5rem + max(0px, 100svh - 700px) * .25, 5.5rem); }
+  .hero-group { display: grid; align-content: center; margin-bottom: 1rem; }
+  .hero-row { --u: min(1cqh, 96cqw / var(--narrow)); height: calc(100 * var(--u)); }
   .hero-row a { margin-inline: calc(var(--tuck) * -.5 * var(--u)); }
   .hero-row > a[data-over] { margin-left: calc((var(--tuck) * -.5 - var(--over)) * var(--u)); }
 

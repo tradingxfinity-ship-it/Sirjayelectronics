@@ -25,7 +25,7 @@ const slides = groups.map((g) => ({
   ...g,
   products: g.items.map((item, i) => { const [slug, h, extra] = item; return { product: pick(slug)[0], h, w: wide(item), color: extra?.color, tilt: extra?.tilt, cutout: extra?.cutout, over: extra?.over, front: extra?.front || (g.items.length === 3 && h === 100), side: i - (g.items.length - 1) / 2 }; }),
   wide: g.fan ?? span(g.items, g.gap),
-  narrow: g.fan ?? span(g.items, -g.tuck),
+  narrow: g.fan ? g.fan - 10 : span(g.items, -g.tuck),
 }));
 
 export function Hero() {

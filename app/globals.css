@@ -232,6 +232,7 @@ s { color: var(--muted); font-weight: 400; }
 .power .shelf a { min-height: 2.7em; }
 .shelf-add { position: relative; min-height: 40px; padding: 0 1rem; border: 0; border-radius: 99px; background: var(--add); color: var(--add-text); font-weight: 650; }
 .shelf-add:active { scale: .94; }
+@media (min-width: 961px) { .shelf-boxed { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); } .shelf-boxed li { max-width: none; } }
 .shelf-boxed li { padding: .5rem .5rem .9rem; border-radius: 24px; background: #fff; color: var(--ink); }
 .shelf-boxed .shelf-photo { margin-bottom: .85rem; border-radius: 17px; }
 .shelf-boxed .shelf-photo .photo { transition: transform .55s var(--ease); }
@@ -245,6 +246,7 @@ s { color: var(--muted); font-weight: 400; }
 @media (min-width: 641px) and (max-width: 960px) {
   .shelf { justify-content: flex-start; margin-inline: -4vw; padding: 4px 4vw; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: 4vw; scrollbar-width: none; }
   .shelf li { flex: 1 0 210px; scroll-snap-align: start; }
+  .shelf-boxed li { min-height: 21.5rem; } /* room for a two-line name, so every card matches */
 }
 @media (hover: hover) { .shelf-boxed li:hover .photo { transform: scale(1.05); } .shelf li:hover a { text-decoration: underline; text-underline-offset: 4px; } }
 
@@ -461,7 +463,7 @@ legend b { color: var(--ink); font-weight: 600; }
   .loads label { flex: none; white-space: nowrap; }
   .shelf-add { padding-inline: .8rem; }
   .shelf-boxed { gap: .7rem; }
-  .shelf-boxed li { width: 47vw; padding: .4rem .4rem .7rem; border-radius: 20px; }
+  .shelf-boxed li { width: 47vw; min-height: calc(min(47vw, 200px) + 7.95rem); padding: .4rem .4rem .7rem; border-radius: 20px; }
   .shelf-boxed .shelf-photo { margin-bottom: .7rem; border-radius: 15px; }
   .shelf-boxed a, .shelf-boxed small, .shelf-boxed p { margin-inline: .4rem; }
   .shelf-boxed a { font-size: 1rem; }

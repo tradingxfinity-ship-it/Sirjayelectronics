@@ -9,11 +9,12 @@ const iphones: ShelfItem[] = ["iphone-16-pro-max", "iphone-16"].flatMap((s) => {
   const product = getProduct(s)!;
   return product.colors.map((c) => ({ product, color: c.name, note: <small>{c.name}</small> }));
 });
+// Four in each, so the cards stay the same size and in the same places when you switch.
 const kinds = [
   { name: "iPhones", href: "/shop/phones?brand=Apple", items: iphones },
-  { name: "Android phones", href: "/shop/phones", items: list("galaxy-s25-ultra", "pixel-9-pro-xl", "xiaomi-15", "infinix-note-40-pro", "tecno-spark-20-pro"), brand: true },
-  { name: "Laptops and tablets", href: "/shop/gadgets", items: list("macbook-air-13", "dell-laptop", "ipad-pro"), brand: true },
-  { name: "Home electronics", href: "/shop/electronics", items: list("smart-tv-65", "fridge-side-by-side", "washing-machine-7kg", "split-ac", "microwave"), brand: true },
+  { name: "Android phones", href: "/shop/phones", items: list("galaxy-s25-ultra", "pixel-9-pro-xl", "infinix-note-40-pro", "tecno-spark-20-pro"), brand: true },
+  { name: "Laptops and tablets", href: "/shop/gadgets", items: list("macbook-air-13", "macbook-pro-14", "dell-laptop", "ipad-pro"), brand: true },
+  { name: "Home electronics", href: "/shop/electronics", items: list("smart-tv-65", "fridge-side-by-side", "washing-machine-7kg", "split-ac"), brand: true },
 ];
 
 /** One kind of product at a time, with a button for each kind. */

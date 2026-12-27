@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
-import { Photo } from "@/components/Photo";
+import { BannerScene } from "@/components/BannerScene";
 import { ShopResults } from "@/components/ShopBrowser";
 import { categories, collections, getProduct, products } from "@/lib/products";
 
@@ -30,7 +30,7 @@ export default async function CategoryPage({ params }: Props) {
       <div className="banner">
         <div className="wrap banner-in">
           <div><h1>{c.name}</h1><p className="lede">{c.blurb}</p></div>
-          <span className="banner-photo"><Photo product={getProduct(c.face)!} cutout sizes="420px" priority alt="" /></span>
+          <BannerScene name={c.slug} />
         </div>
       </div>
       <ShopResults list={c.list} />

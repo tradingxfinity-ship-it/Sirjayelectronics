@@ -43,11 +43,11 @@ export const categories: { slug: Category; name: string; blurb: string; face: st
 ];
 
 /** Smaller shop pages inside a category, such as /shop/televisions. */
-export const collections: { slug: string; name: string; blurb: string; face: string; items: string[] }[] = [
-  { slug: "televisions", name: "Televisions", blurb: "Smart TVs for the bedroom and the parlour.", face: "smart-tv-65", items: ["smart-tv-65", "smart-tv-55", "smart-tv-43"] },
-  { slug: "appliances", name: "Appliances", blurb: "Washing machines, fridges, ACs, fans and microwaves.", face: "fridge-side-by-side", items: ["washing-machine-7kg", "fridge-side-by-side", "split-ac", "fridge-freezer", "microwave", "table-fan", "fridge-single-door", "fridge-double-door", "washing-machine-twin-tub", "washing-machine-12kg", "tower-ac", "microwave-42l"] },
-  { slug: "laptops", name: "Laptops", blurb: "For work, school and everything after.", face: "macbook-air-13", items: ["macbook-air-13", "macbook-pro-14", "dell-laptop"] },
-  { slug: "audio", name: "Audio", blurb: "Headphones, speakers and earbuds.", face: "oraimo-boompop-pro", items: ["oraimo-boompop-pro", "oraimo-spacebox-max", "oraimo-spacebuds-2", "oraimo-boompop-air", "oraimo-spacebox-active", "oraimo-spacebuds-fit"] },
+export const collections: { slug: string; name: string; blurb: string; items: string[] }[] = [
+  { slug: "televisions", name: "Televisions", blurb: "Smart TVs for the bedroom and the parlour.", items: ["smart-tv-65", "smart-tv-55", "smart-tv-43"] },
+  { slug: "appliances", name: "Appliances", blurb: "Washing machines, fridges, ACs, fans and microwaves.", items: ["washing-machine-7kg", "fridge-side-by-side", "split-ac", "fridge-freezer", "microwave", "table-fan", "fridge-single-door", "fridge-double-door", "washing-machine-twin-tub", "washing-machine-12kg", "tower-ac", "microwave-42l"] },
+  { slug: "laptops", name: "Laptops", blurb: "For work, school and everything after.", items: ["macbook-air-13", "macbook-pro-14", "dell-laptop"] },
+  { slug: "audio", name: "Audio", blurb: "Headphones, speakers and earbuds.", items: ["oraimo-boompop-pro", "oraimo-spacebox-max", "oraimo-spacebuds-2", "oraimo-boompop-air", "oraimo-spacebox-active", "oraimo-spacebuds-fit"] },
 ];
 
 /** What a product is, for the Type filter. Every product belongs to one. */

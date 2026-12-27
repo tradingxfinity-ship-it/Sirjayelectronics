@@ -30,22 +30,19 @@ const slides = groups.map((g) => ({
 
 export function Hero() {
   const [at, setAt] = useState(0);
-  const [playing, setPlaying] = useState(true);
+  // Only someone moving through the slide by keyboard holds it, so the link they are on doesn't vanish.
   const [held, setHeld] = useState(false);
 
   useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(false);
-  }, []);
-  useEffect(() => {
-    if (!playing || held) return;
+    if (held || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const t = setTimeout(() => setAt((n) => (n + 1) % slides.length), 3500);
     return () => clearTimeout(t);
-  }, [at, playing, held]);
+  }, [at, held]);
 
   const now = slides[at];
   return (
     <section className="hero" style={{ "--light": now.light } as React.CSSProperties}
-      onMouseEnter={() => setHeld(true)} onMouseLeave={() => setHeld(false)} onFocus={() => setHeld(true)} onBlur={() => setHeld(false)}>
+      onFocus={(e) => setHeld(e.target.matches(":focus-visible"))} onBlur={() => setHeld(false)}>
       <div className="hero-light" aria-hidden="true" />
       <div className="hero-stage">
         {slides.map((s, i) => (
@@ -71,13 +68,10 @@ export function Hero() {
         </div>
         <div className="hero-tabs" role="group" aria-label="Show products">
           {slides.map((s, i) => (
-            <button key={s.word} className="hero-tab" aria-pressed={i === at} title={s.word} onClick={() => { setAt(i); setPlaying(false); }}>
+            <button key={s.word} className="hero-tab" aria-pressed={i === at} title={s.word} onClick={() => setAt(i)}>
               <span>{s.word}</span>
             </button>
           ))}
-          <button className="hero-pause" aria-label={playing ? "Pause slideshow" : "Play slideshow"} onClick={() => setPlaying(!playing)}>
-            <svg viewBox="0 0 20 20" aria-hidden="true">{playing ? <path d="M6 4h3v12H6zM11 4h3v12h-3z" /> : <path d="M6 3.5 16 10 6 16.5z" />}</svg>
-          </button>
         </div>
       </div>
     </section>

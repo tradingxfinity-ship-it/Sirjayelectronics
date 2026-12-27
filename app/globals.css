@@ -115,8 +115,6 @@ s { color: var(--muted); font-weight: 400; }
 .hero-tab::before { content: ""; width: 9px; height: 9px; border-radius: 9px; background: rgba(255,255,255,.5); transition: width .3s var(--ease), background .2s; }
 .hero-tab:hover::before { background: #fff; }
 .hero-tab[aria-pressed="true"]::before { width: 26px; background: var(--gold); }
-.hero-pause { flex: none; width: 44px; height: 44px; border: 0; background: none; display: grid; place-items: center; }
-.hero-pause svg { width: 20px; fill: #fff; }
 
 /* Category tiles */
 .bento { display: grid; grid-template-columns: 1.35fr 1fr 1fr; grid-template-rows: 225px 225px; gap: 1rem; margin-top: clamp(1.25rem, 2.4vw, 2rem); }

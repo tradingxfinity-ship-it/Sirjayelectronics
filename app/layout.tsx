@@ -31,7 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Logo />
             <nav aria-label="Footer">
               {categories.map((c) => <Link key={c.slug} href={`/shop/${c.slug}`}>{c.name}</Link>)}
-              <Link href="/shop">All products</Link>
+              <Link href="/shop">Shop all</Link>
             </nav>
             {!storeConfig.live && <p>This is a preview. Products, prices and deals are samples, and orders are not real.</p>}
           </div>

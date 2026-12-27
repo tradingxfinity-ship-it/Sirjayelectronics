@@ -14,14 +14,16 @@ export function Header() {
       <div className="wrap header-row">
         <Link href="/" aria-label="Sirjay home"><Logo /></Link>
         <nav aria-label="Shop by category">
+          <Link href="/shop" className="nav-shop" aria-current={path === "/shop" ? "page" : undefined}>Shop all</Link>
           {categories.map((c) => (
             <Link key={c.slug} href={`/shop/${c.slug}`} aria-current={path === `/shop/${c.slug}` ? "page" : undefined}>{c.name}</Link>
           ))}
         </nav>
-        <Form action="/shop" className="search" role="search">
+        {/* The Shop page has its own, larger search box. */}
+        {path !== "/shop" && <Form action="/shop" className="search" role="search">
           <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx={9} cy={9} r={5.5} /><path d="M13.2 13.2 L17 17" /></svg>
           <input type="search" name="q" placeholder="Search products" aria-label="Search products" />
-        </Form>
+        </Form>}
         <Link href="/cart" className="cart-link" aria-label={`Cart, ${count} ${count === 1 ? "item" : "items"}`}>
           Cart{count > 0 && <span className="count">{count}</span>}
         </Link>

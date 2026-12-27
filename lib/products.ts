@@ -50,6 +50,21 @@ export const collections: { slug: string; name: string; blurb: string; face: str
   { slug: "audio", name: "Audio", blurb: "Headphones, speakers and earbuds.", face: "sony-wh-1000xm5", items: ["sony-wh-1000xm5", "sony-wireless-headphones", "jbl-flip", "galaxy-buds"] },
 ];
 
+/** What a product is, for the Type filter. Every product belongs to one. */
+export const types: { slug: string; name: string; items: string[] }[] = [
+  { slug: "phones", name: "Phones", items: ["iphone-16-pro-max", "galaxy-s25-ultra", "iphone-16", "pixel-9-pro-xl", "xiaomi-15", "infinix-note-40-pro", "tecno-spark-20-pro"] },
+  { slug: "laptops", name: "Laptops and tablets", items: ["macbook-air-13", "macbook-pro-14", "dell-laptop", "ipad-pro"] },
+  { slug: "tvs", name: "TVs", items: ["smart-tv-65", "smart-tv-55", "smart-tv-43"] },
+  { slug: "audio", name: "Audio", items: ["sony-wh-1000xm5", "sony-wireless-headphones", "jbl-flip", "galaxy-buds"] },
+  { slug: "fridges", name: "Fridges", items: ["fridge-side-by-side", "fridge-freezer", "fridge-single-door", "fridge-double-door"] },
+  { slug: "washers", name: "Washing machines", items: ["washing-machine-7kg", "washing-machine-twin-tub", "washing-machine-12kg"] },
+  { slug: "cooling", name: "ACs and fans", items: ["split-ac", "tower-ac", "table-fan", "desk-fan"] },
+  { slug: "power-stations", name: "Power stations", items: ["itel-power-tank", "bluetti-ac50b", "ecoflow-delta-3-1500", "jackery-explorer-2000", "bluetti-ac200pl"] },
+  { slug: "microwaves", name: "Microwaves", items: ["microwave", "microwave-42l"] },
+  { slug: "watches-games", name: "Watches and gaming", items: ["apple-watch", "dualsense"] },
+  { slug: "phone-accessories", name: "Phone accessories", items: ["fast-charger-67w", "power-bank-10000", "usb-c-cable", "magsafe-clear-case"] },
+];
+
 const shots = (file: string) => ({ image: `/squares/${file}.webp`, cutout: `/products/${file}.webp` });
 const mint = "#cfe9dc", sand = "#f1e2bd", sky = "#cfe0f3", blush = "#f3d6cd", stone = "#dfe3e0", lilac = "#dcd8f0";
 

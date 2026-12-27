@@ -60,7 +60,11 @@ export function Lineup() {
       <div className="wrap section-head">
         <div>
           <h2 id="lineup-title">Kit out the whole house</h2>
-          <p>Pick a budget. Each price covers all five items.</p>
+          <p>Each price covers all five items.</p>
+        </div>
+        <div className="lineup-buy">
+          <button className="btn btn-gold" onClick={addAll}>Add all five for {naira(totals[at])}</button>
+          <Link href="/shop/electronics" className="btn btn-line">See all electronics</Link>
         </div>
         <div className="budgets" role="group" aria-label="Budget">
           {rooms.map((r, i) => <button key={r.name} aria-pressed={i === at} onClick={() => setAt(i)}>{r.name}<small>{naira(totals[i])}</small></button>)}
@@ -85,10 +89,6 @@ export function Lineup() {
             );
           })}
         </ul>
-      </div>
-      <div className="lineup-buy">
-        <button className="btn btn-gold btn-big" onClick={addAll}>Add all five for {naira(totals[at])}</button>
-        <Link href="/shop/electronics" className="btn btn-line btn-big">See all electronics</Link>
       </div>
     </section>
   );

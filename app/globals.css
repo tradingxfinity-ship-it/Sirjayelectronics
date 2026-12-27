@@ -13,6 +13,7 @@
 }
 * { box-sizing: border-box; margin: 0; }
 html { -webkit-text-size-adjust: 100%; }
+html { touch-action: manipulation; } /* pinch still zooms, a quick double tap does not */
 @media (min-width: 961px) { html { font-size: 93.75%; } }
 body { font-family: var(--font), system-ui, sans-serif; color: var(--ink); background: #fff; line-height: 1.5; min-height: 100dvh; display: flex; flex-direction: column; -webkit-font-smoothing: antialiased; }
 main { flex: 1; }
@@ -450,6 +451,7 @@ legend b { color: var(--ink); font-weight: 600; }
 
 @media (max-width: 960px) {
   .header-row { flex-wrap: wrap; }
+  .deal-brand { display: none; } /* room for the whole product name */
   .header nav { order: 4; flex-basis: 100%; margin-inline: -.75rem; }
   .search { max-width: none; }
   .hero { height: min(calc(100svh - 124px), 620px); }
@@ -484,9 +486,9 @@ legend b { color: var(--ink); font-weight: 600; }
   .banner-shop .search input { height: 52px; font-size: 1rem; }
   .shop .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: .75rem; }
   .shop-bar { margin-inline: -1rem; padding: .7rem 1rem; }
-  .shop-bar .btn, .shop-bar label { flex: 1; }
-  .shop-bar select { width: 100%; }
-  .header nav a { padding-inline: .4rem; font-size: .9375rem; }
+  .shop-bar { column-gap: .75rem; }
+  .shop-bar .btn { flex: 1; padding-inline: .75rem; }
+  .header nav a { padding-inline: .4rem; font-size: min(.9375rem, 4.1vw); }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem .8rem; }
   .card-stage { border-radius: 20px; }
   .card .off { top: .6rem; left: .6rem; }
@@ -502,7 +504,7 @@ legend b { color: var(--ink); font-weight: 600; }
   .deal-foot a { font-size: .875rem; }
   .budget-links { flex-wrap: nowrap; width: calc(100% + 2rem); margin-inline: -1rem; padding: 2px 1rem; overflow-x: auto; scrollbar-width: none; }
   .budget-links a { flex: none; white-space: nowrap; }
-  .deal { --w: min(64vw, 250px); }
+  .deal { --w: min(72vw, 260px); }
   .rail-nav { display: none; }
   .deal-off { font-size: 1.2rem; }
   .audio { height: 600px; }
@@ -523,7 +525,7 @@ legend b { color: var(--ink); font-weight: 600; }
   .audio-photo { object-position: 53% 30%; }
   .two { grid-template-columns: minmax(0, 1fr); }
   .specs div { grid-template-columns: 8rem 1fr; }
-  .lines li { grid-template-columns: 92px 1fr; gap: .4rem 1rem; }
+  .lines li { grid-template-columns: clamp(68px, 22vw, 92px) minmax(0, 1fr); gap: .4rem 1rem; }
   .line-price { grid-column: 2; }
   .facts { border-radius: 24px; gap: .75rem; }
   .product-page { padding-bottom: 8rem; }
@@ -615,9 +617,10 @@ legend b { color: var(--ink); font-weight: 600; }
   .product-page { padding-bottom: 3rem; }
   body:has(.buy-bar) .footer { padding-bottom: 5.5rem; }
   .buy-bar { gap: .8rem; }
+  .buy-bar b { font-size: min(1.2rem, 5.2vw); }
   .buy-bar p { flex: 1; min-width: 0; }
-  .buy-bar small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .buy-bar .btn { padding-inline: 1.3rem; }
+  .buy-bar small { display: block; line-height: 1.3; }
+  .buy-bar .btn { padding-inline: min(1.3rem, 5vw); }
   .specs div { grid-template-columns: 7rem 1fr; }
 
   .grid { margin-top: 1.1rem; }
@@ -627,8 +630,8 @@ legend b { color: var(--ink); font-weight: 600; }
   .lineup-buy .btn { flex: 1; }
   .lineup-buy .btn-line { display: none; } /* Electronics is in the menu */
   .budgets { gap: .4rem; }
-  .budgets button { flex: 1 1 0; min-width: 0; padding: .5rem .7rem; font-size: 1rem; }
-  .budgets small { font-size: .875rem; }
+  .budgets button { flex: 1 1 0; min-width: 0; padding: .5rem min(.7rem, 2.6vw); font-size: min(1rem, 4.4vw); }
+  .budgets small { font-size: min(.875rem, 3.8vw); }
   .budgets small span { display: none; }
   .room-scroll { margin-top: 1.25rem; }
   /* Only as tall and wide as the chosen appliances need. */
@@ -640,7 +643,7 @@ legend b { color: var(--ink); font-weight: 600; }
   .tile-electronics .tile-photo-back { display: none; }
   .tile-electronics .tile-copy { max-width: 9rem; }
   .tile-copy { font-size: .9375rem; }
-  .tile-accessories b, .tile-gadgets b { font-size: clamp(1.15rem, 5.9vw, 1.4rem); }
+  .tile-accessories b, .tile-gadgets b { font-size: clamp(1rem, 5.1vw, 1.4rem); }
   .tile-accessories .tile-copy, .tile-gadgets .tile-copy { left: 1rem; right: .75rem; }
   .tile-phones .tile-copy { max-width: 7.6rem; }
   .tile-phones .tile-photo { inset: 12% -8% -22% 46%; }

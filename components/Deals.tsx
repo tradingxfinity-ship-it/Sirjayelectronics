@@ -27,7 +27,7 @@ export function Deals() {
             <span className="deal-off" aria-hidden="true">−{percentOff(p)}%</span>
             <div className="deal-foot">
               <p>
-                <Link href={`/product/${p.slug}`}>{p.brand} {p.name}</Link>
+                <Link href={`/product/${p.slug}`}><span className="deal-brand">{p.brand} </span>{p.name}</Link>
                 <b>{naira(p.price)}</b><s><span className="sr">was </span>{naira(p.was!)}</s>
               </p>
               <AddButton product={p} className="btn btn-gold">Add</AddButton>

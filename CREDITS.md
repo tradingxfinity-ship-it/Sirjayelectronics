@@ -62,11 +62,13 @@ Unsplash photo ids by file:
 - microwave: photo-1652598944763-25ddce482e31
 - table-fan: photo-1565151443833-29bf2ba5dd8d
 
-Official product photos, saved from the makers' own UK shops. These belong to the makers. Get permission from them or their distributor before launch:
+Official product photos, saved from the sites named below. These belong to the makers. Get permission from them or their distributor before launch:
 
 - bluetti-ac50b, bluetti-ac200pl: bluettipower.co.uk
 - jackery-explorer-2000: uk.jackery.com
 - ecoflow-delta-3-1500: uk.ecoflow.com
+- fridge-single-door, fridge-double-door, washing-machine-twin-tub: thermocool.com.ng (Haier Thermocool)
+- washing-machine-12kg, tower-ac (Hisense), microwave-42l (LG): fouanistore.com, a Nigerian shop. Ask them or the maker
 
 - itel-power-tank: product photo supplied by the owner, saved from obejorcomputers.com. Permission to use it is not confirmed.
 

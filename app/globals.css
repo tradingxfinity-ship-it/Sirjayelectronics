@@ -95,14 +95,18 @@ s { color: var(--muted); font-weight: 400; }
 .hero-row a { position: relative; flex: none; margin-inline: calc(var(--gap) * .5 * var(--u)); width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); opacity: 0; transform: scale(.94); transform-origin: 50% 100%; filter: drop-shadow(0 26px 24px rgba(0,16,10,.45)); transition: opacity .22s, transform .25s ease-in; }
 .hero-slide[data-on] .hero-row a { opacity: 1; transform: none; pointer-events: auto; transition: none; }
 /* Each kind of product arrives in its own way. */
-[data-enter="fan"][data-on] .hero-row a { animation: hero-fan .85s .15s cubic-bezier(.3,1.35,.5,1) backwards; }
+/* Phones spread like a hand of cards: they turn around one point below the deck. */
+[data-enter="fan"] .hero-row { position: relative; }
+[data-enter="fan"] .hero-row a { position: absolute; left: 50%; bottom: calc(17 * var(--u)); margin-inline: calc(var(--w) * -.5 * var(--u)) 0; transform-origin: 50% 150%; rotate: calc(var(--side) * 15deg); filter: drop-shadow(-4px 6px 12px rgba(0,16,10,.5)); }
+[data-enter="fan"] .photo { rotate: var(--tilt); }
+[data-enter="fan"][data-on] .hero-row a { animation: hero-fan 1.05s .1s backwards; }
 [data-enter="power"][data-on] .hero-row a { animation: hero-power .7s calc(.15s + var(--n) * .28s) ease-out backwards; }
 [data-enter="power"][data-on] .photo { animation: hero-glow .9s calc(.15s + var(--n) * .28s) ease-out backwards; }
 [data-enter="drop"][data-on] .hero-row a { animation: hero-drop .75s calc(.15s + var(--n) * .16s) backwards; }
 [data-enter="open"][data-on] .hero-row a { animation: hero-open .85s calc(.15s + var(--n) * .18s) cubic-bezier(.3,1.25,.5,1) backwards; }
 [data-enter="beat"][data-on] .hero-row a { animation: hero-beat .8s calc(.15s + var(--n) * .11s) backwards; }
 @keyframes hero-letter { from { transform: translateY(125%); } }
-@keyframes hero-fan { from { opacity: 0; transform: translate(calc(var(--side) * -85%), 28%) rotate(calc(var(--side) * 20deg)) scale(.72); } 35% { opacity: 1; } }
+@keyframes hero-fan { 0% { opacity: 0; transform: rotate(calc(var(--side) * -15deg)) translateY(35%); animation-timing-function: ease-out; } 35% { opacity: 1; transform: rotate(calc(var(--side) * -15deg)) translateY(0); animation-timing-function: cubic-bezier(.3,1.35,.5,1); } }
 @keyframes hero-power { 0% { opacity: 0; transform: translateY(-50%) scale(.1, .012); } 12% { opacity: 1; } 42% { transform: translateY(-50%) scale(1, .012); } }
 @keyframes hero-glow { 0%, 40% { filter: brightness(6) saturate(0); } }
 @keyframes hero-drop { 0% { opacity: 0; transform: translateY(-75%); animation-timing-function: cubic-bezier(.6,0,.9,.5); } 20% { opacity: 1; } 52% { transform: none; animation-timing-function: ease-out; } 62% { transform: scale(1.05, .93); } 78% { transform: translateY(-2.5%) scale(.99, 1.015); } }

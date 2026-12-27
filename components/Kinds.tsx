@@ -5,10 +5,10 @@ import { getProduct } from "@/lib/products";
 import { Shelf, type ShelfItem } from "./Shelf";
 
 const list = (...slugs: string[]): ShelfItem[] => slugs.map((s) => ({ product: getProduct(s)! }));
-const iphones: ShelfItem[] = ["iphone-16-pro-max", "iphone-16"].flatMap((s) => {
+const iphones: ShelfItem[] = ["iphone-17-pro-max", "iphone-16-pro-max", "iphone-16"].flatMap((s) => {
   const product = getProduct(s)!;
   return product.colors.map((c) => ({ product, color: c.name, note: <small>{c.name}</small> }));
-});
+}).filter((i) => i.color !== "Ultramarine");
 // Four in each, so the cards stay the same size and in the same places when you switch.
 const kinds = [
   { name: "iPhones", href: "/shop/phones?brand=Apple", items: iphones },

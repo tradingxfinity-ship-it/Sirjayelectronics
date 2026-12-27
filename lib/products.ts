@@ -52,7 +52,7 @@ export const collections: { slug: string; name: string; blurb: string; face: str
 
 /** What a product is, for the Type filter. Every product belongs to one. */
 export const types: { slug: string; name: string; items: string[] }[] = [
-  { slug: "phones", name: "Phones", items: ["iphone-16-pro-max", "galaxy-s25-ultra", "iphone-16", "pixel-9-pro-xl", "xiaomi-15", "infinix-note-40-pro", "tecno-spark-20-pro"] },
+  { slug: "phones", name: "Phones", items: ["iphone-17-pro-max", "iphone-16-pro-max", "galaxy-s25-ultra", "iphone-16", "pixel-9-pro-xl", "xiaomi-15", "infinix-note-40-pro", "tecno-spark-20-pro"] },
   { slug: "laptops", name: "Laptops and tablets", items: ["macbook-air-13", "macbook-pro-14", "dell-laptop", "ipad-pro"] },
   { slug: "tvs", name: "TVs", items: ["smart-tv-65", "smart-tv-55", "smart-tv-43"] },
   { slug: "audio", name: "Audio", items: ["oraimo-boompop-pro", "oraimo-spacebox-max", "oraimo-spacebuds-2", "oraimo-boompop-air", "oraimo-spacebox-active", "oraimo-spacebuds-fit"] },
@@ -69,6 +69,12 @@ const shots = (file: string) => ({ image: `/squares/${file}.webp`, cutout: `/pro
 const mint = "#cfe9dc", sand = "#f1e2bd", sky = "#cfe0f3", blush = "#f3d6cd", stone = "#dfe3e0", lilac = "#dcd8f0";
 
 export const products: Product[] = [
+  { slug: "iphone-17-pro-max", name: "iPhone 17 Pro Max", brand: "Apple", category: "phones", price: 2700000, tint: sand,
+    colors: [{ name: "Cosmic Orange", hex: "#ee7f37", ...shots("iphone-17-pro-max-orange") }],
+    options: [{ label: "256GB", add: 0 }, { label: "512GB", add: 350000 }],
+    summary: "Apple’s largest iPhone 17, with three 48MP cameras and a solid aluminium body.",
+    facts: [["6.9-inch", "OLED screen"], ["48MP", "on all three cameras"], ["A19 Pro", "chip"]],
+    specs: [["Screen", "6.9-inch OLED, 120Hz"], ["Chip", "A19 Pro"], ["Cameras", "48MP main, 48MP ultra wide, 48MP telephoto"], ["Body", "Aluminium"], ["Charging port", "USB-C"], ["Size", "163.4 × 78 × 8.75 mm"]] },
   { slug: "iphone-16-pro-max", name: "iPhone 16 Pro Max", brand: "Apple", category: "phones", price: 2150000, tint: sand,
     colors: [{ name: "Natural Titanium", hex: "#a79a8b", ...shots("iphone-16-pro-max") }, { name: "White Titanium", hex: "#e6e5e1", ...shots("iphone-16-pro-max-white") }],
     options: [{ label: "256GB", add: 0 }, { label: "512GB", add: 320000 }],

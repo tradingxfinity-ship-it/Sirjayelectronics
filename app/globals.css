@@ -619,6 +619,7 @@ legend b { color: var(--ink); font-weight: 600; }
   .budgets { gap: .4rem; }
   .budgets button { flex: 1 1 0; min-width: 0; padding: .5rem .7rem; font-size: 1rem; }
   .budgets small { font-size: .875rem; }
+  .budgets small span { display: none; }
   .room-scroll { margin-top: 1.25rem; }
   /* Only as tall and wide as the chosen appliances need. */
   .lineup { padding-top: 1.75rem; }

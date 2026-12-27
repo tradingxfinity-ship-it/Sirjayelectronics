@@ -56,12 +56,16 @@ export const MAX_QTY = 10;
 /** Fired when something is added, so the cart drawer can open. */
 export const ADDED = "sirjay:added";
 
-export function addToCart(line: Line) {
-  const id = lineId(line);
-  const lines = read();
-  const found = lines.some((l) => lineId(l) === id);
-  write(found ? lines.map((l) => (lineId(l) === id ? { ...l, qty: Math.min(MAX_QTY, l.qty + line.qty) } : l)) : [...lines, line]);
-  window.dispatchEvent(new CustomEvent(ADDED, { detail: id }));
+/** Adds one line or several at once, such as a whole room. */
+export function addToCart(...added: Line[]) {
+  let lines = read();
+  for (const line of added) {
+    const id = lineId(line);
+    const found = lines.some((l) => lineId(l) === id);
+    lines = found ? lines.map((l) => (lineId(l) === id ? { ...l, qty: Math.min(MAX_QTY, l.qty + line.qty) } : l)) : [...lines, line];
+  }
+  write(lines);
+  window.dispatchEvent(new CustomEvent(ADDED, { detail: added.map(lineId) }));
 }
 
 export function setQty(id: string, qty: number) {

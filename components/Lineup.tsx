@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { addToCart } from "@/lib/cart";
 import { getProduct } from "@/lib/products";
 import { naira } from "@/lib/store-config";
 import { Photo } from "./Photo";
@@ -49,6 +50,10 @@ export function Lineup() {
     watch.observe(scroller.current!);
     return () => watch.disconnect();
   }, [at]);
+  const addAll = () => addToCart(...rooms[at].items.map(({ slug }) => {
+    const p = getProduct(slug)!;
+    return { slug, color: p.colors[0].name, option: p.options?.[0].label, qty: 1 };
+  }));
   const move = (dir: number) => scroller.current?.scrollBy({ left: dir * scroller.current.clientWidth * 0.75, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   return (
     <section className="lineup" aria-labelledby="lineup-title">
@@ -57,7 +62,6 @@ export function Lineup() {
           <h2 id="lineup-title">Kit out the whole house</h2>
           <p>Pick a budget. Each price covers all five items.</p>
         </div>
-        <Link href="/shop/electronics" className="btn btn-line">See all electronics</Link>
         <div className="budgets" role="group" aria-label="Budget">
           {rooms.map((r, i) => <button key={r.name} aria-pressed={i === at} onClick={() => setAt(i)}>{r.name}<small>{naira(totals[i])}</small></button>)}
         </div>
@@ -81,6 +85,10 @@ export function Lineup() {
             );
           })}
         </ul>
+      </div>
+      <div className="lineup-buy">
+        <button className="btn btn-gold btn-big" onClick={addAll}>Add all five for {naira(totals[at])}</button>
+        <Link href="/shop/electronics" className="btn btn-line btn-big">See all electronics</Link>
       </div>
     </section>
   );

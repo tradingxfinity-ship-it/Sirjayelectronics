@@ -9,10 +9,10 @@ import { Photo } from "./Photo";
 export function CartDrawer() {
   const dialog = useRef<HTMLDialogElement>(null);
   const lines = useCart();
-  const [latest, setLatest] = useState("");
+  const [latest, setLatest] = useState<string[]>([]);
   useEffect(() => {
     const open = (e: Event) => {
-      setLatest((e as CustomEvent<string>).detail);
+      setLatest((e as CustomEvent<string[]>).detail);
       if (!dialog.current?.open) dialog.current?.showModal();
     };
     addEventListener(ADDED, open);
@@ -20,7 +20,7 @@ export function CartDrawer() {
   }, []);
   const close = () => dialog.current?.close();
   // Newest first, so what was just added is always in view.
-  const shown = [...lines].sort((a, b) => Number(lineId(b) === latest) - Number(lineId(a) === latest));
+  const shown = [...lines].sort((a, b) => Number(latest.includes(lineId(b))) - Number(latest.includes(lineId(a))));
   return (
     <dialog ref={dialog} className="drawer" aria-labelledby="drawer-title" onClick={(e) => e.target === dialog.current && close()}>
       <div className="drawer-in">
@@ -33,7 +33,7 @@ export function CartDrawer() {
             const p = getProduct(l.slug)!;
             const id = lineId(l);
             return (
-              <li key={id + (id === latest ? l.qty : "")} data-new={id === latest || undefined}>
+              <li key={id + (latest.includes(id) ? l.qty : "")} data-new={latest.includes(id) || undefined}>
                 <span className="thumb" style={{ background: p.tint }}><Photo product={p} color={l.color} sizes="88px" alt="" /></span>
                 <span><b>{p.brand} {p.name}</b><small>{[l.color, l.option].filter(Boolean).join(", ")}</small><small>{l.qty} × {naira(unitPrice(l))}</small></span>
               </li>

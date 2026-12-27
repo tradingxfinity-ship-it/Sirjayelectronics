@@ -62,14 +62,14 @@ Unsplash photo ids by file:
 - microwave: photo-1652598944763-25ddce482e31
 - table-fan: photo-1565151443833-29bf2ba5dd8d
 
-From Wikimedia Commons:
+Official product photos, saved from the makers' own UK shops. These belong to the makers. Get permission from them or their distributor before launch:
 
-- bluetti-ac50p, bluetti-ac200pl: cut out and brightened from "BLUETTI 2026-08-12.jpg" by P1898, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), https://commons.wikimedia.org/wiki/File:BLUETTI_2026-08-12.jpg. This licence needs the credit shown on the site while the photos are used.
-
-Drawn for this site:
+- bluetti-ac50b, bluetti-ac200pl: bluettipower.co.uk
+- jackery-explorer-2000: uk.jackery.com
+- ecoflow-delta-3-1500: uk.ecoflow.com
 
 - itel-power-tank: product photo supplied by the owner, saved from obejorcomputers.com. Permission to use it is not confirmed.
 
-Square photos in assets/squares are plain crops of the same originals listed above. The split AC, fridge-freezer and Bluetti squares are the cut-outs on a light background.
+Square photos in assets/squares are plain crops of the same originals listed above. The split AC and fridge-freezer squares are the cut-outs on a light background.
 
 smart-tv-55 is a mock-up: a television frame with the rooftops scene photo on its screen. Replace it with a real product photo.

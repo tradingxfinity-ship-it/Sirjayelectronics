@@ -4,9 +4,10 @@ import { getProduct } from "@/lib/products";
 import { Shelf } from "./Shelf";
 
 const stations = [
-  { slug: "bluetti-ac50p", wh: 504 },
+  { slug: "bluetti-ac50b", wh: 448 },
   { slug: "itel-power-tank", wh: 1000 },
-  { slug: "power-station-1500", wh: 1534 },
+  { slug: "ecoflow-delta-3-1500", wh: 1536 },
+  { slug: "jackery-explorer-2000", wh: 2048 },
   { slug: "bluetti-ac200pl", wh: 2304 },
 ].map((s) => ({ ...s, product: getProduct(s.slug)! }));
 const EFFICIENCY = 0.85; // typical loss when turning battery power into AC
@@ -47,7 +48,7 @@ export function PowerCheck() {
           </div>
         </fieldset>
         <Shelf showBrand items={stations.map(({ product, wh }) => ({ product, note: <small className="hours">{watts ? <><b>{hours(wh)}</b>{hours(wh) === 1 ? "hour" : "hours"}</> : <><b>0</b>Nothing picked</>}</small> }))} />
-        <p className="power-note">Estimates from each battery’s size. Real use varies. Bluetti photos adapted from <a href="https://commons.wikimedia.org/wiki/File:BLUETTI_2026-08-12.jpg">P1898</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+        <p className="power-note">Estimates from each battery’s size. Real use varies.</p>
       </div>
     </section>
   );

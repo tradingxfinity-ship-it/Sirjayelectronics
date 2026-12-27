@@ -241,8 +241,8 @@ s { color: var(--muted); font-weight: 400; }
 .shelf-boxed .shelf-add::before { content: ""; position: absolute; inset: -4px; }
 .shelf-add svg { width: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
 @media (min-width: 641px) and (max-width: 960px) {
-  .shelf-boxed { justify-content: flex-start; margin-inline: -4vw; padding-inline: 4vw; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: 4vw; scrollbar-width: none; }
-  .shelf-boxed li { flex: 1 0 210px; scroll-snap-align: start; }
+  .shelf { justify-content: flex-start; margin-inline: -4vw; padding: 4px 4vw; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: 4vw; scrollbar-width: none; }
+  .shelf li { flex: 1 0 210px; scroll-snap-align: start; }
 }
 @media (hover: hover) { .shelf-boxed li:hover .photo { transform: scale(1.05); } .shelf li:hover a { text-decoration: underline; text-underline-offset: 4px; } }
 

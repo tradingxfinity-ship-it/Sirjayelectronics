@@ -34,9 +34,9 @@ const rooms: { name: string; items: Spot[] }[] = [
     { slug: "smart-tv-65", at: [240, 95, 145, 93] },
     { slug: "bluetti-ac50b", at: [244, 0, 38, 30], label: "Power station" },
     { slug: "table-fan", at: [328, 0, 35, 47] },
-    { slug: "tower-ac", at: [423, 0, 37, 187] },
-    { slug: "smart-tv-43", at: [482, 126, 98, 62] },
-    { slug: "microwave-42l", at: [504, 50, 54, 31], shelf: true },
+    { slug: "tower-ac", at: [423, 0, 37, 187], label: "Standing AC" },
+    { slug: "firman-generator", at: [494, 0, 78, 64], label: "Generator" },
+    { slug: "microwave-42l", at: [506, 122, 54, 31], shelf: true },
   ] },
 ];
 const totals = rooms.map((r) => r.items.reduce((n, i) => n + getProduct(i.slug)!.price, 0));

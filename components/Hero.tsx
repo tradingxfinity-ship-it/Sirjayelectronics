@@ -9,14 +9,14 @@ type Item = [slug: string, height: number, extra?: { color?: string; front?: boo
 const groups: { word: string; enter: "fan" | "power" | "drop" | "open" | "beat"; em: number; href: string; light: string; gap: number; tuck: number; fan?: number; items: Item[] }[] = [
   { word: "Phones", enter: "fan", em: 4.05, href: "/shop/phones", light: "#e0a94a", gap: 0, tuck: 0, fan: 164, items: [["tecno-spark-20-pro", 82, { tilt: 5 }], ["pixel-9-pro-xl", 82, { tilt: 2.4 }], ["iphone-17-pro-max", 82], ["infinix-note-40-pro", 82, { tilt: 3.5 }], ["galaxy-s25-ultra", 82, { cutout: "/products/galaxy-s25-ultra-front.webp" }]] },
   { word: "Televisions", enter: "power", em: 5.85, href: "/shop/televisions", light: "#5a8cf0", gap: -22, tuck: 56, items: [["smart-tv-55", 66], ["smart-tv-65", 88, { front: true }], ["smart-tv-43", 56]] },
-  { word: "Electronics", enter: "drop", em: 5.85, href: "/shop/electronics", light: "#1fc58a", gap: 2, tuck: -4, items: [["fridge-freezer", 93], ["washing-machine-7kg", 56], ["fridge-side-by-side", 100]] },
+  { word: "Electronics", enter: "drop", em: 5.85, href: "/shop/electronics", light: "#1fc58a", gap: 2, tuck: -4, items: [["washing-machine-7kg", 54], ["fridge-freezer", 93], ["fridge-side-by-side", 100], ["firman-generator", 47]] },
   { word: "Laptops", enter: "open", em: 4.4, href: "/shop/laptops", light: "#5aa2f0", gap: -14, tuck: 32, items: [["dell-laptop", 72], ["macbook-air-13", 94, { front: true }], ["macbook-pro-14", 74]] },
   { word: "Audio", enter: "beat", em: 3.2, href: "/shop/audio", light: "#e0a94a", gap: -12, tuck: 14, items: [["oraimo-spacebuds-fit", 46, { front: true }], ["oraimo-boompop-air", 84], ["oraimo-spacebox-max", 100, { front: true }], ["oraimo-boompop-pro", 82], ["oraimo-spacebuds-2", 54, { front: true }]] },
 ];
 // Width divided by height of each cut-out, so a group can be sized to fit any screen.
 const shape: Record<string, number> = {
   "tecno-spark-20-pro": 0.511, "pixel-9-pro-xl": 0.483, "iphone-17-pro-max": 0.485, "infinix-note-40-pro": 0.499, "galaxy-s25-ultra": 0.47,
-  "smart-tv-65": 1.56, "smart-tv-43": 1.572, "smart-tv-55": 1.636, "fridge-freezer": 0.362, "washing-machine-7kg": 0.716, "fridge-side-by-side": 0.508,
+  "smart-tv-65": 1.56, "smart-tv-43": 1.572, "smart-tv-55": 1.636, "fridge-freezer": 0.362, "washing-machine-7kg": 0.716, "fridge-side-by-side": 0.508, "firman-generator": 1.212,
   "dell-laptop": 1.235, "macbook-air-13": 1.025, "macbook-pro-14": 1.37, "oraimo-spacebuds-fit": 0.7, "oraimo-boompop-air": 0.63, "oraimo-spacebox-max": 0.565, "oraimo-boompop-pro": 0.75, "oraimo-spacebuds-2": 0.7,
 };
 const wide = ([slug, h, extra]: Item) => h * (shape[`${slug} ${extra?.color}`] ?? shape[slug]);

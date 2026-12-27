@@ -14,6 +14,7 @@ const fan: Prop[] = ["tecno-spark-20-pro", "iphone-16-black", "xiaomi-15", "ipho
 
 const scenes: Record<string, Prop[]> = {
   shop: [["smart-tv-55", 112, 82, { up: 4 }], ["fridge-side-by-side", 36, 108], ["oraimo-boompop-air-orange", 212, 82], ["oraimo-spacebox-max", 174, 106], ["washing-machine", 74, 68], ["iphone-17-pro-max-orange", 126, 82, { turn: 5 }]],
+  cart: [["smart-tv-55", 78, 76, { up: 6 }], ["fridge-side-by-side", 206, 106], ["oraimo-boompop-pro-gold", 34, 84], ["macbook-air", 128, 74, { up: -8 }], ["washing-machine", 168, 66], ["iphone-17-pro-max-orange", 80, 84, { turn: -6 }]],
   phones: fan,
   accessories: [["usb-c-cable", 40, 102], ["charger", 204, 92, { up: -10, turn: 7 }], ["magsafe-case", 136, 110], ["power-bank-marble", 80, 60, { up: -7 }], ["power-bank", 186, 46, { up: -7 }]],
   gadgets: [["oraimo-spacebox-max", 44, 104], ["ipad-pro", 164, 100], ["oraimo-boompop-pro-gold", 203, 96], ["macbook-air", 114, 90], ["dualsense", 42, 54, { turn: -6 }], ["apple-watch", 164, 66]],

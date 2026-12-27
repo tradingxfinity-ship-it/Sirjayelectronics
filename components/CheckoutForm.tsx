@@ -1,7 +1,7 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
-import { clearCart, lineId, subtotal, unitPrice, useCart, useReady } from "@/lib/cart";
+import { clearCart, deliveryState, lineId, subtotal, unitPrice, useCart, useReady } from "@/lib/cart";
 import { getProduct } from "@/lib/products";
 import { deliveryFor, naira, states, storeConfig } from "@/lib/store-config";
 import { EmptyCart } from "./CartView";
@@ -27,11 +27,11 @@ export function CheckoutForm() {
   const ready = useReady();
   const router = useRouter();
   const form = useRef<HTMLFormElement>(null);
-  const [state, setState] = useState("");
+  const [state, setState] = useState(deliveryState.get);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [placing, setPlacing] = useState(false);
 
-  if (!ready || placing) return <div className="loading" />;
+  if (!ready || placing) return <main className="wrap page"><h1>Checkout</h1><div className="loading" /></main>;
   if (!lines.length) return <EmptyCart />;
 
   const delivery = deliveryFor(state);
@@ -68,6 +68,8 @@ export function CheckoutForm() {
   );
 
   return (
+    <main className="wrap page">
+    <h1>Checkout</h1>
     <form className="split" ref={form} onSubmit={submit} noValidate>
       <div className="checkout-fields">
         <section>
@@ -84,7 +86,7 @@ export function CheckoutForm() {
             <label className="field">
               State
               <select name="state" value={state} aria-invalid={!!errors.state} aria-describedby={errors.state ? "state-error" : undefined}
-                onChange={(e) => { setState(e.target.value); check("state", e.target.value); }}>
+                onChange={(e) => { setState(e.target.value); deliveryState.set(e.target.value); check("state", e.target.value); }}>
                 <option value="">Choose a state</option>
                 {states.map((s) => <option key={s}>{s}</option>)}
               </select>
@@ -126,5 +128,6 @@ export function CheckoutForm() {
         {!storeConfig.live && <p className="muted">Preview only. You won’t be charged and nothing will be sent.</p>}
       </aside>
     </form>
+    </main>
   );
 }

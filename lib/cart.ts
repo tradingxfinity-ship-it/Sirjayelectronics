@@ -72,6 +72,15 @@ export function setQty(id: string, qty: number) {
   write(qty < 1 ? read().filter((l) => lineId(l) !== id) : read().map((l) => (lineId(l) === id ? { ...l, qty: Math.min(MAX_QTY, qty) } : l)));
 }
 
+/** Undoes a removal, in the same place in the list. */
+export const putBack = (line: Line, at: number) => write(read().toSpliced(at, 0, line));
+
+/** The state chosen in the cart, so checkout doesn't ask again. Kept until the tab closes. */
+export const deliveryState = {
+  get: () => { try { return sessionStorage.getItem("sirjay-state") ?? ""; } catch { return ""; } },
+  set: (state: string) => { try { sessionStorage.setItem("sirjay-state", state); } catch {} },
+};
+
 export const clearCart = () => write([]);
 
 export function unitPrice(l: Line) {

@@ -30,6 +30,8 @@ Then:
 
 Run `db:setup` before adding the variables to Vercel, because the site reads the database while it builds.
 
+While no database is connected, `/admin` opens without a login and shows samples that can’t be changed. The login comes back once `POSTGRES_URL` is set.
+
 To try things without Supabase, run `npm run db:local` and use `POSTGRES_URL=postgres://postgres:postgres@127.0.0.1:54329/postgres`.
 
 Payments are not connected. With a database, checkout saves each order as not paid. Without one, nothing is sent or stored.

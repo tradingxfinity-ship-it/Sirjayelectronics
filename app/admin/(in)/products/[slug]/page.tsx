@@ -2,17 +2,13 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProductForm } from "@/components/admin/ProductForm";
 import { requireAdmin } from "@/lib/admin";
-import { toProduct } from "@/lib/catalogue";
-import { db } from "@/lib/db";
+import { allBrands, oneProduct } from "@/lib/admin-data";
 
 export const metadata: Metadata = { title: "Change a product" };
 
 export default async function EditProduct({ params }: { params: Promise<{ slug: string }> }) {
   await requireAdmin();
-  const [[row], brands] = await Promise.all([
-    db()`select * from products where slug = ${(await params).slug}`,
-    db()`select distinct brand from products where brand <> '' order by brand`,
-  ]);
-  if (!row) notFound();
-  return <ProductForm product={toProduct(row)} brands={brands.map((b) => b.brand)} />;
+  const [product, brands] = await Promise.all([oneProduct((await params).slug), allBrands()]);
+  if (!product) notFound();
+  return <ProductForm product={product} brands={brands} />;
 }

@@ -17,8 +17,15 @@ export const currentAdmin = cache(async (): Promise<{ id: number; email: string 
   return admin ?? null;
 });
 
-/** Every dashboard page and action starts with this. */
+/**
+ * Every dashboard page and action starts with this. While no database is connected the dashboard only
+ * holds samples, so anyone may look. Connecting one brings the login back by itself.
+ */
 export async function requireAdmin() {
+  if (!dbOn) {
+    await cookies(); // keeps the pages fresh on every visit
+    return { id: 0, email: "" };
+  }
   return (await currentAdmin()) ?? redirect("/admin/login");
 }
 

@@ -4,11 +4,10 @@ import Link from "next/link";
 import { KeepFresh } from "@/components/admin/bits";
 import { OrderRow, statusName } from "@/components/admin/OrderRow";
 import { requireAdmin } from "@/lib/admin";
-import { db } from "@/lib/db";
-import { steps, type Order } from "@/lib/order";
+import { findOrders, ORDERS_PER_PAGE as PAGE } from "@/lib/admin-data";
+import { steps } from "@/lib/order";
 
 export const metadata: Metadata = { title: "Orders" };
-const PAGE = 40;
 
 export default async function Orders({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   await requireAdmin();
@@ -16,18 +15,7 @@ export default async function Orders({ searchParams }: { searchParams: Promise<R
   const q = String(params.q ?? "").trim().slice(0, 80);
   const show = steps.find((s) => s === params.show) ?? (params.show === "all" || q ? "all" : "new");
   const page = Math.max(1, Math.min(1000, Number(params.page) || 1));
-  const sql = db();
-  const like = `%${q.replace(/[%_\\]/g, "\\$&")}%`;
-  const number = q.replace(/^sj-?/i, "");
-  // People type 0803 as well as +234 803, so phones are compared by their last digits.
-  const phone = q.replace(/\D/g, "").replace(/^(234|0)/, "");
-  const where = sql`where true ${show === "all" ? sql`` : sql`and status = ${show}`} ${q ? sql`and (name ilike ${like} or city ilike ${like} or email ilike ${like} or id::text = ${number} ${phone.length > 3 ? sql`or regexp_replace(phone, '\\D', '', 'g') like ${`%${phone}%`}` : sql``})` : sql``}`;
-  const [orders, counts] = await Promise.all([
-    // The oldest new order comes first, because it has waited longest.
-    sql<Order[]>`select * from orders ${where} order by created_at ${show === "new" ? sql`asc` : sql`desc`} limit ${PAGE + 1} offset ${(page - 1) * PAGE}`,
-    sql`select status, count(*)::int as n from orders group by status`,
-  ]);
-  const n = (s: string) => counts.find((c) => c.status === s)?.n ?? 0;
+  const { orders, count: n } = await findOrders(show, q, page);
   const link = (p: number) => `/admin/orders?${new URLSearchParams({ show, ...(q && { q }), page: String(p) })}`;
   return (
     <>

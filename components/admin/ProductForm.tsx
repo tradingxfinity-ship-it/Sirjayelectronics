@@ -182,7 +182,7 @@ export function ProductForm({ product: p, brands }: { product?: StoredProduct; b
       </details>
 
       <label className="panel pad switch"><span><b>Hide from the shop</b><small>Keeps the product here, but shoppers can’t see it</small></span><input type="checkbox" role="switch" checked={d.hidden} onChange={(e) => put({ hidden: e.target.checked })} /></label>
-      {p && <div className="delete-row"><Confirm label="Delete this product" title={`Delete ${p.name}?`} text="It goes for good, along with its photos and details. If you may sell it again, hide it instead." yes="Delete it" onYes={() => save(() => deleteProduct(p.slug))} /></div>}
+      {p && <div className="delete-row"><Confirm label="Delete this product" title={`Delete ${p.name}?`} text="It goes for good, along with its photos and details. If you may sell it again, hide it instead." yes="Delete it" onYes={() => save(async () => { const r = await deleteProduct(p.slug); if (r?.error) setError(r.error); })} /></div>}
 
       <div className="save-bar">
         {error && <p className="note note-bad" role="alert">{error}</p>}

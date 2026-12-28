@@ -11,6 +11,8 @@ import { types } from "@/lib/products";
 import { visitor } from "@/lib/visitor";
 
 export type Result = { error?: string; ok?: string };
+/** Sent back while only the samples are showing. */
+const sampleOnly: { error: string } = { error: "This is a sample view, so changes aren’t saved yet." };
 const MOST = 1_000_000_000;
 const text = (v: unknown, max = 200) => String(v ?? "").trim().replace(/\s+/g, " ").slice(0, max);
 /** A whole number of zero or more, or undefined for anything else. */
@@ -37,12 +39,13 @@ export async function login(_: Result, form: FormData): Promise<Result> {
 
 export async function logout() {
   await requireAdmin();
-  await endSession();
+  if (dbOn) await endSession();
   redirect("/admin/login");
 }
 
 export async function changePassword(_: Result, form: FormData): Promise<Result> {
   const { id } = await requireAdmin();
+  if (!dbOn) return sampleOnly;
   const sql = db();
   const next = String(form.get("next") ?? "");
   if (next.length < MIN_PASSWORD || next.length > 200) return { error: `Use at least ${MIN_PASSWORD} characters for the new password.` };
@@ -56,6 +59,7 @@ export async function changePassword(_: Result, form: FormData): Promise<Result>
 
 export async function uploadPhoto(form: FormData): Promise<{ src: string } | { error: string }> {
   await requireAdmin();
+  if (!dbOn) return sampleOnly;
   const file = form.get("photo");
   if (!(file instanceof Blob) || !file.size) return { error: "Choose a photo first." };
   try {
@@ -75,6 +79,7 @@ const tints = ["#cfe9dc", "#f1e2bd", "#cfe0f3", "#f3d6cd", "#dfe3e0", "#dcd8f0"]
 /** Adds a product when `slug` is null, otherwise changes that one. */
 export async function saveProduct(slug: string | null, d: Draft): Promise<Result> {
   await requireAdmin();
+  if (!dbOn) return sampleOnly;
   const sql = db();
   const type = types.find((t) => t.slug === d.type);
   const price = whole(d.price), was = d.was === undefined ? undefined : whole(d.was), name = text(d.name, 90), brand = text(d.brand, 40);
@@ -109,8 +114,9 @@ export async function saveProduct(slug: string | null, d: Draft): Promise<Result
   redirect(`/admin/products?saved=${slug ? "changed" : "added"}`);
 }
 
-export async function deleteProduct(slug: string) {
+export async function deleteProduct(slug: string): Promise<Result> {
   await requireAdmin();
+  if (!dbOn) return sampleOnly;
   await db()`delete from products where slug = ${String(slug)}`;
   updateTag(CATALOGUE);
   redirect("/admin/products?saved=deleted");
@@ -119,6 +125,7 @@ export async function deleteProduct(slug: string) {
 /** Saves several prices and stock counts from the quick list. A null stock means nobody is counting. */
 export async function savePrices(changes: { slug: string; price?: number; stock?: number | null }[]): Promise<Result> {
   await requireAdmin();
+  if (!dbOn) return sampleOnly;
   const list = Array.isArray(changes) ? changes.slice(0, 1000) : [];
   if (list.some((c) => ("price" in c && !whole(c.price)) || (c.stock != null && whole(c.stock) === undefined))) return { error: "One of the prices is empty. Every product needs a price." };
   await db().begin(async (tx) => {
@@ -134,6 +141,7 @@ export async function savePrices(changes: { slug: string; price?: number; stock?
 
 export async function saveDelivery(states: string[], fee: number | undefined, days: string): Promise<Result> {
   await requireAdmin();
+  if (!dbOn) return sampleOnly;
   const amount = whole(fee), time = text(days, 60);
   if (amount === undefined || !time) return { error: "Enter a fee and how long delivery takes." };
   if (!Array.isArray(states) || !states.length) return { error: "Choose at least one state." };
@@ -142,15 +150,18 @@ export async function saveDelivery(states: string[], fee: number | undefined, da
   return { ok: states.length === 1 ? `${states[0]} saved` : `${states.length} states saved` };
 }
 
-export async function setPaid(id: number, paid: boolean) {
+export async function setPaid(id: number, paid: boolean): Promise<Result> {
   await requireAdmin();
+  if (!dbOn) return sampleOnly;
   await db()`update orders set paid_at = ${paid ? new Date() : null} where id = ${Number(id)}`;
   refresh();
+  return {};
 }
 
-export async function setStatus(id: number, status: Status) {
+export async function setStatus(id: number, status: Status): Promise<Result> {
   await requireAdmin();
-  if (status !== "cancelled" && !steps.includes(status)) return;
+  if (!dbOn) return sampleOnly;
+  if (status !== "cancelled" && !steps.includes(status)) return {};
   await db().begin(async (tx) => {
     const [order] = await tx`select status, lines from orders where id = ${Number(id)} for update`;
     // A cancelled order stays cancelled, because its stock has already gone back.
@@ -159,4 +170,5 @@ export async function setStatus(id: number, status: Status) {
     if (status === "cancelled") for (const l of order.lines as OrderLine[]) await tx`update products set stock = stock + ${l.qty} where slug = ${l.slug}`;
   });
   updateTag(CATALOGUE);
+  return {};
 }

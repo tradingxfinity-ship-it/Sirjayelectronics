@@ -3,21 +3,12 @@ import Link from "next/link";
 import { KeepFresh } from "@/components/admin/bits";
 import { OrderRow } from "@/components/admin/OrderRow";
 import { requireAdmin } from "@/lib/admin";
-import { toProduct } from "@/lib/catalogue";
-import { db } from "@/lib/db";
-import type { Order } from "@/lib/order";
+import { homeNumbers } from "@/lib/admin-data";
 import { naira } from "@/lib/store-config";
 
 export default async function AdminHome() {
   await requireAdmin();
-  const sql = db();
-  const today = sql`date_trunc('day', now() at time zone 'Africa/Lagos') at time zone 'Africa/Lagos'`;
-  const [fresh, [day], low, [waiting]] = await Promise.all([
-    sql<Order[]>`select * from orders where status = 'new' order by created_at limit 6`,
-    sql`select count(*) filter (where created_at >= ${today} and status <> 'cancelled')::int as orders, coalesce(sum(total) filter (where created_at >= ${today} and status <> 'cancelled'), 0)::float8 as ordered, coalesce(sum(total) filter (where paid_at >= ${today} and status <> 'cancelled'), 0)::float8 as paid from orders`,
-    sql`select * from products where stock <= 3 and not hidden order by stock, name limit 8`,
-    sql`select count(*) filter (where status = 'new')::int as fresh, count(*) filter (where status = 'packed')::int as packed, count(*) filter (where status = 'sent')::int as sent from orders`,
-  ]);
+  const { fresh, day, low, waiting } = await homeNumbers();
   return (
     <>
       <KeepFresh />
@@ -44,7 +35,7 @@ export default async function AdminHome() {
           <div className="part-head"><h2>Running low</h2><Link href="/admin/prices?low=1">Update stock</Link></div>
           {low.length ? (
             <ul className="panel">
-              {low.map(toProduct).map((p) => (
+              {low.map((p) => (
                 <li key={p.slug}><Link href={`/admin/products/${p.slug}`} className="row">
                   <span className="thumb"><Image src={p.colors[0].image} alt="" fill sizes="64px" className="photo" /></span>
                   <span className="row-what"><b>{p.name}</b><small>{p.brand}</small></span>

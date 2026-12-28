@@ -5,8 +5,8 @@ import { notFound } from "next/navigation";
 import { OrderButtons } from "@/components/admin/OrderButtons";
 import { statusName, when } from "@/components/admin/OrderRow";
 import { requireAdmin } from "@/lib/admin";
-import { db } from "@/lib/db";
-import { steps, type Order } from "@/lib/order";
+import { getOrder } from "@/lib/admin-data";
+import { steps } from "@/lib/order";
 import { naira } from "@/lib/store-config";
 
 type Props = { params: Promise<{ id: string }> };
@@ -15,7 +15,7 @@ export const generateMetadata = async ({ params }: Props): Promise<Metadata> => 
 export default async function OrderPage({ params }: Props) {
   await requireAdmin();
   const { id } = await params;
-  const [o] = /^\d{1,9}$/.test(id) ? await db()<Order[]>`select * from orders where id = ${Number(id)}` : [];
+  const o = /^\d{1,9}$/.test(id) ? await getOrder(Number(id)) : undefined;
   if (!o) notFound();
   const intl = "234" + o.phone.replace(/\D/g, "").replace(/^(234|0)/, "");
   const at = steps.indexOf(o.status as (typeof steps)[number]);

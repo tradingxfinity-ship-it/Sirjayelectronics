@@ -5,11 +5,11 @@ import { useCart } from "@/lib/cart";
 
 export const CartIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.2l2.3 11h10.2L20 7.5H6M9 19.5h.01M16.5 19.5h.01" /></svg>;
 
-/** Phone-only menu within thumb reach. Product and checkout pages have their own bottom action. */
+/** Phone-only menu within thumb reach. The product page and checkout have their own bottom action. */
 export function TabBar() {
   const path = usePathname();
   const count = useCart().reduce((n, l) => n + l.qty, 0);
-  if (path.startsWith("/product/") || path.startsWith("/checkout")) return null;
+  if (path.startsWith("/product/") || path === "/checkout") return null;
   const search = () => {
     scrollTo({ top: 0 });
     document.querySelector<HTMLInputElement>(".search input")?.focus();

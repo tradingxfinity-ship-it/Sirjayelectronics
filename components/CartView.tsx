@@ -2,12 +2,13 @@
 import Link from "next/link";
 import { useState } from "react";
 import { clearCart, deliveryState, lineId, MAX_QTY, putBack, setQty, subtotal, unitPrice, useCart, useReady, type Line } from "@/lib/cart";
-import { categories, getProduct, pick, products, type Category } from "@/lib/products";
+import { getProduct, pick, products, type Category } from "@/lib/products";
 import { deliveryFor, naira, states } from "@/lib/store-config";
 import { BannerScene } from "./BannerScene";
 import { Deals } from "./Deals";
 import { Photo } from "./Photo";
 import { ProductCard } from "./ProductCard";
+import { Starts } from "./Starts";
 
 // What to suggest under the cart, by what is already in it.
 const goesWith: Record<Category, string[]> = {
@@ -25,13 +26,6 @@ function suggestions(lines: Line[]) {
   return [...new Set([...pick(...mixed), ...products])].filter((p) => !inCart.has(p.slug)).slice(0, 4);
 }
 
-const starts: Record<Category, { face: string; tint: string }> = {
-  phones: { face: "galaxy-s25-ultra", tint: "#cfe9dc" },
-  accessories: { face: "power-bank-10000", tint: "#dcd8f0" },
-  gadgets: { face: "dualsense", tint: "#f1e2bd" },
-  electronics: { face: "firman-generator", tint: "#cfe0f3" },
-};
-
 const bin = <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 5.5h13M8 5V3.2h4V5M5.2 5.5l.7 11.3h8.2l.7-11.3M8.4 8.8v4.8M11.6 8.8v4.8" /></svg>;
 
 export function EmptyCart({ children }: { children?: React.ReactNode }) {
@@ -48,20 +42,7 @@ export function EmptyCart({ children }: { children?: React.ReactNode }) {
         </div>
       </div>
       {children && <div className="wrap cart-note-row">{children}</div>}
-      <section className="wrap section">
-        <h2>Where do you want to start?</h2>
-        <ul className="starts">
-          {categories.map((c) => {
-            const p = getProduct(starts[c.slug].face)!;
-            return (
-              <li key={c.slug} style={{ background: starts[c.slug].tint }}>
-                <Link href={`/shop/${c.slug}`}>{c.name}</Link>
-                <span><Photo product={p} cutout sizes="(max-width: 640px) 45vw, 260px" alt="" /></span>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
+      <Starts title="Where do you want to start?" />
       <Deals />
     </main>
   );

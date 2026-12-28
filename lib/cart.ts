@@ -84,6 +84,20 @@ export const deliveryState = {
   set: (state: string) => { try { sessionStorage.setItem("sirjay-state", state); } catch {} },
 };
 
+type Order = { lines: Line[]; state: string; method: string };
+
+/** What was just ordered, for the thank-you page. No name, phone or address, and it goes when the tab closes. */
+export const lastOrder = {
+  get: (): Order | null => {
+    try {
+      const o = JSON.parse(sessionStorage.getItem("sirjay-order") ?? "null");
+      const lines = o?.lines?.filter((l: Line) => getProduct(l.slug)) ?? [];
+      return lines.length ? { ...o, lines } : null;
+    } catch { return null; }
+  },
+  set: (order: Order) => { try { sessionStorage.setItem("sirjay-order", JSON.stringify(order)); } catch {} },
+};
+
 export const clearCart = () => write([]);
 
 export function unitPrice(l: Line) {

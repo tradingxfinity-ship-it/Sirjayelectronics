@@ -1,16 +1,17 @@
 "use client";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
-import { clearCart, deliveryState, lineId, subtotal, unitPrice, useCart, useReady } from "@/lib/cart";
-import { getProduct } from "@/lib/products";
+import { clearCart, deliveryState, lastOrder, subtotal, useCart, useReady } from "@/lib/cart";
 import { deliveryFor, naira, states, storeConfig } from "@/lib/store-config";
 import { EmptyCart } from "./CartView";
+import { OrderLines } from "./OrderPlaced";
 
 const methods = [
-  { id: "card", label: "Card", note: "Mastercard, Visa or Verve" },
-  { id: "transfer", label: "Bank transfer", note: "Pay into an account number we show you" },
-  { id: "ussd", label: "USSD", note: "Dial a code from your bank" },
-  ...(storeConfig.payOnDelivery ? [{ id: "delivery", label: "Pay on delivery", note: "Pay when it arrives" }] : []),
+  { id: "card", icon: "M2.5 5.5h19v13h-19zM2.5 9.5h19M6 15h4", label: "Card", note: "Mastercard, Visa or Verve" },
+  { id: "transfer", icon: "M3 9.5 12 4l9 5.5zM5.5 9.5v8M10 9.5v8M14 9.5v8M18.500 9.5v8M3 20h18", label: "Bank transfer", note: "Pay into an account number we show you" },
+  { id: "ussd", icon: "M9 3 7 21M17 3l-2 18M3.500 8.500h17.500M3 15.500h17.500", label: "USSD", note: "Dial a code from your bank" },
+  ...(storeConfig.payOnDelivery ? [{ id: "delivery", icon: "M2 6h12v11H2zM14 10h4.500l3.500 3.500V17h-8M6.500 19.500h.01M17.500 19.500h.01", label: "Pay on delivery", note: "Pay when it arrives" }] : []),
 ];
 
 const checks: Record<string, (v: string) => string | false> = {
@@ -31,7 +32,7 @@ export function CheckoutForm() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [placing, setPlacing] = useState(false);
 
-  if (!ready || placing) return <main className="wrap page"><h1>Checkout</h1><div className="loading" /></main>;
+  if (!ready || placing) return <main><div className="banner cart-top"><div className="wrap"><h1>Checkout</h1></div></div><div className="loading" /></main>;
   if (!lines.length) return <EmptyCart />;
 
   const delivery = deliveryFor(state);
@@ -52,6 +53,7 @@ export function CheckoutForm() {
       return;
     }
     // Payment goes here (Paystack or Flutterwave). Until then nothing is sent or stored.
+    lastOrder.set({ lines, state, method: methods.find((m) => m.id === data.get("method"))!.label });
     setPlacing(true);
     router.push("/checkout/complete");
     clearCart();
@@ -67,67 +69,68 @@ export function CheckoutForm() {
     </label>
   );
 
+  const total = naira(goods + (delivery?.fee ?? 0));
   return (
-    <main className="wrap page">
-    <h1>Checkout</h1>
-    <form className="split" ref={form} onSubmit={submit} noValidate>
-      <div className="checkout-fields">
-        <section>
-          <h2>Contact</h2>
-          {field("name", "Full name", { autoComplete: "name" })}
-          <div className="two">
-            {field("phone", "Phone number", { type: "tel", autoComplete: "tel" })}
-            {field("email", "Email", { type: "email", autoComplete: "email" })}
-          </div>
-        </section>
-        <section>
-          <h2>Delivery address</h2>
-          <div className="two">
-            <label className="field">
-              State
-              <select name="state" value={state} aria-invalid={!!errors.state} aria-describedby={errors.state ? "state-error" : undefined}
-                onChange={(e) => { setState(e.target.value); deliveryState.set(e.target.value); check("state", e.target.value); }}>
-                <option value="">Choose a state</option>
-                {states.map((s) => <option key={s}>{s}</option>)}
-              </select>
-              {errors.state && <span className="error" id="state-error">{errors.state}</span>}
-            </label>
-            {field("city", "City or town", { autoComplete: "address-level2" })}
-          </div>
-          {field("address", "Street address", { autoComplete: "street-address" })}
-          {field("landmark", "Nearest landmark (optional)")}
-        </section>
-        <section>
-          <h2>Payment</h2>
-          <div className="methods" role="radiogroup" aria-label="Payment method">
-            {methods.map((m, i) => (
-              <label key={m.id}>
-                <input type="radio" name="method" value={m.id} defaultChecked={i === 0} />
-                <span><b>{m.label}</b>{m.note}</span>
-              </label>
-            ))}
-          </div>
-        </section>
+    <main>
+      <div className="banner cart-top">
+        <div className="wrap"><h1>Checkout</h1><Link href="/cart" className="cart-clear">Edit cart</Link></div>
       </div>
-      <aside className="summary">
-        <h2>Your order</h2>
-        <ul className="mini-lines">
-          {lines.map((l) => (
-            <li key={lineId(l)}>
-              <span>{l.qty} × {getProduct(l.slug)!.name}<small>{[l.color, l.option].filter(Boolean).join(", ")}</small></span>
-              <span>{naira(unitPrice(l) * l.qty)}</span>
-            </li>
-          ))}
-        </ul>
-        <dl aria-live="polite">
-          <div><dt>Subtotal</dt><dd>{naira(goods)}</dd></div>
-          <div><dt>Delivery{delivery && <small>{delivery.days}</small>}</dt><dd>{delivery ? naira(delivery.fee) : "Choose a state"}</dd></div>
-          <div className="total"><dt>Total</dt><dd>{naira(goods + (delivery?.fee ?? 0))}</dd></div>
-        </dl>
-        <button className="btn btn-gold btn-wide">Place order</button>
-        {!storeConfig.live && <p className="muted">Preview only. You won’t be charged and nothing will be sent.</p>}
-      </aside>
-    </form>
+      <form className="wrap cart" ref={form} onSubmit={submit} noValidate>
+        <div className="cart-main sheet checkout-fields">
+          <section>
+            <h2>Who is it for?</h2>
+            {field("name", "Full name", { autoComplete: "name" })}
+            <div className="two">
+              {field("phone", "Phone number", { type: "tel", autoComplete: "tel", placeholder: "0803 123 4567" })}
+              {field("email", "Email", { type: "email", autoComplete: "email" })}
+            </div>
+          </section>
+          <section>
+            <h2>Where should we bring it?</h2>
+            <div className="two">
+              <label className="field">
+                State
+                <select name="state" value={state} aria-invalid={!!errors.state} aria-describedby={errors.state ? "state-error" : undefined}
+                  onChange={(e) => { setState(e.target.value); deliveryState.set(e.target.value); check("state", e.target.value); }}>
+                  <option value="">Choose a state</option>
+                  {states.map((s) => <option key={s}>{s}</option>)}
+                </select>
+                {errors.state && <span className="error" id="state-error">{errors.state}</span>}
+              </label>
+              {field("city", "City or town", { autoComplete: "address-level2" })}
+            </div>
+            {field("address", "Street address", { autoComplete: "street-address" })}
+            {field("landmark", "Nearest landmark (optional)")}
+          </section>
+          <section>
+            <h2>How do you want to pay?</h2>
+            <div className="methods" role="radiogroup" aria-label="Payment method">
+              {methods.map((m, i) => (
+                <label key={m.id}>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d={m.icon} /></svg>
+                  <span><b>{m.label}</b>{m.note}</span>
+                  <input type="radio" name="method" value={m.id} defaultChecked={i === 0} />
+                </label>
+              ))}
+            </div>
+          </section>
+        </div>
+        <aside className="cart-sum">
+          <h2>Your order</h2>
+          <OrderLines lines={lines} />
+          <dl aria-live="polite">
+            <div><dt>Subtotal</dt><dd>{naira(goods)}</dd></div>
+            <div><dt>Delivery{delivery && <small>{delivery.days}</small>}</dt><dd>{delivery ? naira(delivery.fee) : "Choose a state"}</dd></div>
+            <div className="total"><dt>Total</dt><dd>{total}</dd></div>
+          </dl>
+          <button className="btn btn-gold btn-wide btn-big">Place order</button>
+          {!storeConfig.live && <p className="sum-note">Preview only. You won’t be charged and nothing will be sent.</p>}
+        </aside>
+        <div className="cart-bar cart-bar-low">
+          <p><small>{delivery ? "Total" : "Total before delivery"}</small><b>{total}</b></p>
+          <button className="btn btn-gold">Place order</button>
+        </div>
+      </form>
     </main>
   );
 }

@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { addToCart, useCart } from "@/lib/cart";
-import { percentOff, soldOut, type Product } from "@/lib/products";
+import { percentOff, soldOut, types, type Product } from "@/lib/products";
 import { naira } from "@/lib/store-config";
 import { AddButton } from "./AddButton";
 import { DeliveryCheck } from "./DeliveryCheck";
@@ -60,7 +60,7 @@ export function ProductView({ product: p, extras }: { product: Product; extras: 
           )}
           {p.options && (
             <fieldset>
-              <legend>{p.optionName ?? "Storage"}</legend>
+              <legend>{p.optionName ?? types.find((t) => t.slug === p.type)?.option ?? "Version"}</legend>
               <div className="choices">
                 {p.options.map((o) => (
                   <label key={o.label}>

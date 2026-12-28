@@ -92,7 +92,7 @@ export async function saveProduct(slug: string | null, d: Draft): Promise<Result
   if (!colors.every((c) => isOurPhoto(c.image))) return { error: "One of the photos didn’t upload. Remove it and add it again." };
   if (new Set(colors.map((c) => c.name.toLowerCase())).size < colors.length) return { error: "Give each colour its own name, so shoppers can tell them apart." };
   const options = (d.options ?? []).slice(0, 12).map((o) => ({ label: text(o.label, 40), add: whole(o.add) ?? 0 })).filter((o) => o.label);
-  if (new Set(options.map((o) => o.label.toLowerCase())).size < options.length) return { error: "Two of the sizes have the same name." };
+  if (new Set(options.map((o) => o.label.toLowerCase())).size < options.length) return { error: "Two of the versions have the same name." };
   const pairs = (list: [string, string][], max: number) => (list ?? []).map(([a, b]) => [text(a, 60), text(b, 160)]).filter(([a, b]) => a && b).slice(0, max);
   const row = {
     name, brand, type: type.slug, category: type.category, price, was: was ?? null, stock: whole(d.stock) ?? null, condition: text(d.condition, 30) || null, summary: text(d.summary, 400), keywords: text(d.keywords) || null, hidden: !!d.hidden,

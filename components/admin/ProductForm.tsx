@@ -6,6 +6,7 @@ import { deleteProduct, saveProduct, uploadPhoto, type Draft } from "@/app/admin
 import type { StoredProduct } from "@/lib/catalogue";
 import { categories, types } from "@/lib/products";
 import { Confirm, NumberBox } from "./bits";
+import { anyKind, examples } from "./examples";
 
 type Fit = "fill" | "whole";
 type Shot = { key: number; name: string; hex: string; image?: string; cutout?: string; file?: File; fit: Fit; busy?: boolean; error?: string };
@@ -57,6 +58,16 @@ export function ProductForm({ product: p, brands }: { product?: StoredProduct; b
   const picker = useRef<HTMLInputElement>(null);
   const put = (change: Partial<typeof d>) => { setD((now) => ({ ...now, ...change })); setError(""); };
   const patch = (key: number, change: Partial<Shot>) => setShots((all) => all.map((s) => (s.key === key ? { ...s, ...change } : s)));
+
+  // Every hint and example below follows the kind of product.
+  const kind = types.find((t) => t.slug === d.type);
+  const eg = examples[d.type] ?? anyKind;
+  function choose(type: string) {
+    // Offers that kind's usual specifications, and keeps any that have been filled in.
+    const filled = d.specs.filter(([, detail]) => detail.trim());
+    const usual = (examples[type]?.specs ?? []).filter(([what]) => !filled.some((f) => f[0] === what)).map(([what]) => [what, ""] as [string, string]);
+    put({ type, specs: [...filled, ...usual] });
+  }
 
   async function send(key: number, file: File, fit: Fit) {
     patch(key, { busy: true, fit, error: undefined });
@@ -125,12 +136,12 @@ export function ProductForm({ product: p, brands }: { product?: StoredProduct; b
 
       <section className="panel pad fields">
         <h2>The basics</h2>
-        <label className="field">Name<input value={d.name} onChange={(e) => put({ name: e.target.value })} placeholder="Galaxy A16" maxLength={90} /></label>
+        <label className="field">Kind of product
+          <select value={d.type} onChange={(e) => choose(e.target.value)}><option value="">Choose one</option>{categories.map((c) => <optgroup key={c.slug} label={c.name}>{types.filter((t) => t.category === c.slug).map((t) => <option key={t.slug} value={t.slug}>{t.name}</option>)}</optgroup>)}</select>
+        </label>
         <div className="two">
-          <label className="field">Brand<input value={d.brand} onChange={(e) => put({ brand: e.target.value })} placeholder="Samsung" list="brands" maxLength={40} /><datalist id="brands">{brands.map((b) => <option key={b}>{b}</option>)}</datalist></label>
-          <label className="field">Kind of product
-            <select value={d.type} onChange={(e) => put({ type: e.target.value })}><option value="">Choose one</option>{categories.map((c) => <optgroup key={c.slug} label={c.name}>{types.filter((t) => t.category === c.slug).map((t) => <option key={t.slug} value={t.slug}>{t.name}</option>)}</optgroup>)}</select>
-          </label>
+          <label className="field">Name<input value={d.name} onChange={(e) => put({ name: e.target.value })} placeholder={eg.name} maxLength={90} /></label>
+          <label className="field">Brand<input value={d.brand} onChange={(e) => put({ brand: e.target.value })} placeholder={eg.brand} list="brands" maxLength={40} /><datalist id="brands">{brands.map((b) => <option key={b}>{b}</option>)}</datalist></label>
         </div>
         <div className="two">
           <label className="field">Price<NumberBox money value={d.price} onChange={(price) => put({ price })} /></label>
@@ -140,21 +151,21 @@ export function ProductForm({ product: p, brands }: { product?: StoredProduct; b
           <label className="field">How many you have<NumberBox value={d.stock} onChange={(stock) => put({ stock })} /><small>Leave empty if you don’t count this one</small></label>
           <label className="field">Condition<select value={d.condition} onChange={(e) => put({ condition: e.target.value })}><option value="">Don’t show</option>{[...new Set(["New", "UK used", "Nigerian used", "Refurbished", ...(d.condition ? [d.condition] : [])])].map((c) => <option key={c}>{c}</option>)}</select></label>
         </div>
-        <label className="field">Short description<textarea rows={3} value={d.summary} onChange={(e) => put({ summary: e.target.value })} maxLength={400} placeholder="One or two sentences on what it’s good for" /></label>
+        <label className="field">Short description<textarea rows={3} value={d.summary} onChange={(e) => put({ summary: e.target.value })} maxLength={400} placeholder={eg.summary} /></label>
       </section>
 
       <details className="panel pad" open={d.options.length > 0}>
-        <summary>Sizes and prices<small>For something like 128GB and 256GB</small></summary>
+        <summary>Different versions<small>Only if you sell it in more than one, such as {eg.versions[0]} and {eg.versions[1]}</small></summary>
         <div className="fields">
-          <label className="field">What are you choosing?<input value={d.optionName} onChange={(e) => put({ optionName: e.target.value })} placeholder="Storage" maxLength={30} /></label>
+          <label className="field">What’s different about them?<input value={d.optionName} onChange={(e) => put({ optionName: e.target.value })} placeholder={kind?.option ?? "Size"} maxLength={30} /></label>
           {d.options.map((o, i) => (
             <div className="pair" key={i}>
-              <label className="field">Size<input value={o.label} onChange={(e) => put({ options: swap(d.options, i, { ...o, label: e.target.value }) })} placeholder={i ? "256GB" : "128GB"} maxLength={40} /></label>
+              <label className="field">Version<input value={o.label} onChange={(e) => put({ options: swap(d.options, i, { ...o, label: e.target.value }) })} placeholder={eg.versions[i ? 1 : 0]} maxLength={40} /></label>
               <label className="field">Adds to the price<NumberBox money value={o.add} onChange={(add) => put({ options: swap(d.options, i, { ...o, add }) })} placeholder="0" /></label>
-              <button type="button" className="plain plain-red" onClick={() => put({ options: d.options.filter((_, n) => n !== i) })} aria-label={`Remove ${o.label || "size"}`}>Remove</button>
+              <button type="button" className="plain plain-red" onClick={() => put({ options: d.options.filter((_, n) => n !== i) })} aria-label={`Remove ${o.label || "version"}`}>Remove</button>
             </div>
           ))}
-          {d.options.length < 12 && <button type="button" className="btn btn-ghost" onClick={() => put({ options: [...d.options, { label: "" }] })}>Add a size</button>}
+          {d.options.length < 12 && <button type="button" className="btn btn-ghost" onClick={() => put({ options: [...d.options, { label: "" }] })}>Add a version</button>}
         </div>
       </details>
 
@@ -163,21 +174,22 @@ export function ProductForm({ product: p, brands }: { product?: StoredProduct; b
         <div className="fields">
           <h3>Three highlights</h3>
           {d.facts.map((f, i) => (
-            <div className="two" key={i}>
-              <label className="field">Big text<input value={f[0]} onChange={(e) => put({ facts: swap(d.facts, i, [e.target.value, f[1]]) })} placeholder={["5,000mAh", "50MP", "6.7-inch"][i]} maxLength={60} /></label>
-              <label className="field">Small text<input value={f[1]} onChange={(e) => put({ facts: swap(d.facts, i, [f[0], e.target.value]) })} placeholder={["battery", "main camera", "screen"][i]} maxLength={60} /></label>
+            <div className="pair" key={i}>
+              <label className="field">Big text<input value={f[0]} onChange={(e) => put({ facts: swap(d.facts, i, [e.target.value, f[1]]) })} placeholder={eg.facts[i][0]} maxLength={60} /></label>
+              <label className="field">Small text<input value={f[1]} onChange={(e) => put({ facts: swap(d.facts, i, [f[0], e.target.value]) })} placeholder={eg.facts[i][1]} maxLength={60} /></label>
             </div>
           ))}
           <h3>Specifications</h3>
+          <p className="hint">Fill in the ones you know. Any left empty won’t show in the shop.</p>
           {d.specs.map((s, i) => (
             <div className="pair" key={i}>
-              <label className="field">What<input value={s[0]} onChange={(e) => put({ specs: swap(d.specs, i, [e.target.value, s[1]]) })} placeholder="Memory" maxLength={60} /></label>
-              <label className="field">Detail<input value={s[1]} onChange={(e) => put({ specs: swap(d.specs, i, [s[0], e.target.value]) })} placeholder="8GB RAM" maxLength={160} /></label>
+              <label className="field">What<input value={s[0]} onChange={(e) => put({ specs: swap(d.specs, i, [e.target.value, s[1]]) })} placeholder={eg.specs[i]?.[0] ?? "Warranty"} maxLength={60} /></label>
+              <label className="field">Detail<input value={s[1]} onChange={(e) => put({ specs: swap(d.specs, i, [s[0], e.target.value]) })} placeholder={eg.specs.find(([what]) => what === s[0])?.[1] ?? "1 year"} maxLength={160} /></label>
               <button type="button" className="plain plain-red" onClick={() => put({ specs: d.specs.filter((_, n) => n !== i) })} aria-label={`Remove ${s[0] || "specification"}`}>Remove</button>
             </div>
           ))}
           {d.specs.length < 30 && <button type="button" className="btn btn-ghost" onClick={() => put({ specs: [...d.specs, ["", ""]] })}>Add a specification</button>}
-          <label className="field">Other words people search for<input value={d.keywords} onChange={(e) => put({ keywords: e.target.value })} placeholder="television telly" maxLength={200} /></label>
+          <label className="field">Other words people search for<input value={d.keywords} onChange={(e) => put({ keywords: e.target.value })} placeholder={eg.words} maxLength={200} /></label>
         </div>
       </details>
 

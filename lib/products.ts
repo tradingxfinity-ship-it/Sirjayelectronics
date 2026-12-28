@@ -47,23 +47,23 @@ export const categories: { slug: Category; name: string; blurb: string; /** Cut-
 ];
 
 /** What a product is. It decides the category, and is the Type filter in the shop. */
-export const types: { slug: string; name: string; category: Category }[] = [
-  { slug: "phones", name: "Phones", category: "phones" },
-  { slug: "laptops", name: "Laptops", category: "gadgets" },
-  { slug: "tablets", name: "Tablets", category: "gadgets" },
-  { slug: "tvs", name: "TVs", category: "electronics" },
-  { slug: "audio", name: "Audio", category: "gadgets" },
-  { slug: "fridges", name: "Fridges", category: "electronics" },
-  { slug: "washers", name: "Washing machines", category: "electronics" },
-  { slug: "cooling", name: "ACs and fans", category: "electronics" },
-  { slug: "generators", name: "Generators", category: "electronics" },
-  { slug: "power-stations", name: "Power stations", category: "electronics" },
-  { slug: "microwaves", name: "Microwaves", category: "electronics" },
-  { slug: "watches-games", name: "Watches and gaming", category: "gadgets" },
-  { slug: "phone-accessories", name: "Phone accessories", category: "accessories" },
-  { slug: "other-accessories", name: "Other accessories", category: "accessories" },
-  { slug: "other-gadgets", name: "Other gadgets", category: "gadgets" },
-  { slug: "other-electronics", name: "Other electronics", category: "electronics" },
+export const types: { slug: string; name: string; category: Category; /** What its versions differ by, when the product doesn’t say. */ option: string }[] = [
+  { slug: "phones", name: "Phones", category: "phones", option: "Storage" },
+  { slug: "laptops", name: "Laptops", category: "gadgets", option: "Storage" },
+  { slug: "tablets", name: "Tablets", category: "gadgets", option: "Storage" },
+  { slug: "tvs", name: "TVs", category: "electronics", option: "Screen size" },
+  { slug: "audio", name: "Audio", category: "gadgets", option: "Version" },
+  { slug: "fridges", name: "Fridges", category: "electronics", option: "Capacity" },
+  { slug: "washers", name: "Washing machines", category: "electronics", option: "Wash load" },
+  { slug: "cooling", name: "ACs and fans", category: "electronics", option: "Power" },
+  { slug: "generators", name: "Generators", category: "electronics", option: "Power" },
+  { slug: "power-stations", name: "Power stations", category: "electronics", option: "Power" },
+  { slug: "microwaves", name: "Microwaves", category: "electronics", option: "Capacity" },
+  { slug: "watches-games", name: "Watches and gaming", category: "gadgets", option: "Size" },
+  { slug: "phone-accessories", name: "Phone accessories", category: "accessories", option: "Version" },
+  { slug: "other-accessories", name: "Other accessories", category: "accessories", option: "Size" },
+  { slug: "other-gadgets", name: "Other gadgets", category: "gadgets", option: "Version" },
+  { slug: "other-electronics", name: "Other electronics", category: "electronics", option: "Version" },
 ];
 
 /** Smaller shop pages made of a few types, such as /shop/televisions. */

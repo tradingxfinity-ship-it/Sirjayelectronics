@@ -47,7 +47,7 @@ export function ShopSearch() {
 function FilterFields({ list, query, set, name }: { list: Product[]; query: Query; set: (c: Change) => void; name: string }) {
   const [all, setAll] = useState(false);
   const count = (change: Partial<Query>) => filterProducts(list, { ...query, ...change }).length;
-  const here = types.filter((t) => list.some((p) => t.items.includes(p.slug)));
+  const here = types.filter((t) => list.some((p) => p.type === t.slug));
   const brands = [...new Set(list.map((p) => p.brand))]
     .map((b) => ({ b, on: query.brands.includes(b), n: count({ brands: [b] }), total: list.filter((p) => p.brand === b).length }))
     .sort((x, y) => y.total - x.total || x.b.localeCompare(y.b));

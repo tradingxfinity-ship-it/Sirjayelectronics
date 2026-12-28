@@ -9,8 +9,6 @@ export const budgets = [
   { value: "over-700k", label: "Over ₦700,000", min: 700001, max: Infinity },
 ];
 
-const typeOf = new Map(types.flatMap((t) => t.items.map((slug) => [slug, t] as const)));
-
 /** The address holds the filters, so a filtered page can be shared and Back works. */
 export const readQuery = (p: URLSearchParams): Query => ({
   q: p.get("q")?.trim() ?? "", types: p.getAll("type"), brands: p.getAll("brand"),
@@ -31,7 +29,7 @@ export function writeQuery({ q, types, brands, budget, sale, sort }: Query) {
 /** One of each type, then the next of each, so the first screen shows the whole range. */
 export function mixed(list: Product[]) {
   const seen: Record<string, number> = {};
-  const turn = new Map(list.map((p) => { const t = typeOf.get(p.slug)?.slug ?? ""; return [p, (seen[t] = (seen[t] ?? 0) + 1)] as const; }));
+  const turn = new Map(list.map((p) => { const t = p.type; return [p, (seen[t] = (seen[t] ?? 0) + 1)] as const; }));
   return [...list].sort((a, b) => turn.get(a)! - turn.get(b)!);
 }
 
@@ -44,12 +42,12 @@ export function filterProducts(list: Product[], { q, types: kinds, brands, budge
     const text = parts.join(" ").toLowerCase().split(/[^a-z0-9.]+/);
     return words.every((w) => text.some((t) => hit(t, w) || (w.endsWith("s") && hit(t, w.slice(0, -1)))));
   };
-  const about = (p: Product) => [p.name, p.brand, p.category, categories.find((c) => c.slug === p.category)?.name, typeOf.get(p.slug)?.name, p.keywords];
+  const about = (p: Product) => [p.name, p.brand, p.category, categories.find((c) => c.slug === p.category)?.name, types.find((t) => t.slug === p.type)?.name, p.keywords];
   // Searching "fridge" should find fridges, not everything whose description mentions one.
   let found = words.length ? list.filter((p) => match(about(p))) : list;
   if (!found.length) found = list.filter((p) => match([...about(p), p.summary]));
   const out = found.filter((p) =>
-    (!kinds.length || kinds.includes(typeOf.get(p.slug)?.slug ?? "")) &&
+    (!kinds.length || kinds.includes(p.type)) &&
     (!brands.length || brands.includes(p.brand)) &&
     (!range || (p.price >= range.min && p.price <= range.max)) &&
     (!sale || !!p.was));

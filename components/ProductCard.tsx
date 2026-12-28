@@ -1,15 +1,15 @@
 import Link from "next/link";
-import { percentOff, type Product } from "@/lib/products";
+import { percentOff, soldOut, type Product } from "@/lib/products";
 import { naira } from "@/lib/store-config";
 import { AddButton } from "./AddButton";
 import { Photo } from "./Photo";
 
 export function ProductCard({ product: p }: { product: Product }) {
   return (
-    <li className="card" style={{ "--tint": p.tint } as React.CSSProperties}>
+    <li className="card" data-sold={soldOut(p) || undefined} style={{ "--tint": p.tint } as React.CSSProperties}>
       <div className="card-stage">
         <span className="card-photo"><Photo product={p} sizes="(max-width: 640px) 45vw, (max-width: 960px) 30vw, 290px" alt="" /></span>
-        {p.was && <span className="off">{percentOff(p)}% off</span>}
+        {!soldOut(p) && p.was && <span className="off">{percentOff(p)}% off</span>}
         <AddButton product={p} className="quick-add">Add</AddButton>
       </div>
       <Link href={`/product/${p.slug}`} className="card-link">

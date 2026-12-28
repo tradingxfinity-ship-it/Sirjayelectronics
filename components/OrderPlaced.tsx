@@ -1,15 +1,16 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import { lastOrder, lineId, subtotal, unitPrice, useReady } from "@/lib/cart";
-import { getProduct } from "@/lib/products";
-import { deliveryFor, naira, storeConfig } from "@/lib/store-config";
+import { lastOrder, lineId, useReady } from "@/lib/cart";
+import { useShop } from "@/lib/shop";
+import { naira, storeConfig } from "@/lib/store-config";
 import { BannerScene } from "./BannerScene";
 import { Photo } from "./Photo";
 import { Starts } from "./Starts";
 
 export function OrderPlaced() {
   const ready = useReady();
+  const { sells, subtotal, deliveryFor } = useShop();
   const [order] = useState(lastOrder.get);
   if (!ready) return <main><div className="banner cart-top" /><div className="loading" /></main>;
 
@@ -33,7 +34,8 @@ export function OrderPlaced() {
   }
 
   const delivery = deliveryFor(order.state);
-  const goods = subtotal(order.lines);
+  const lines = order.lines.filter(sells);
+  const goods = subtotal(lines);
   return (
     <main>
       <div className="banner cart-top placed-top">
@@ -48,9 +50,9 @@ export function OrderPlaced() {
       <div className="wrap cart">
         <div className="cart-main sheet">
           {/* Until payments are connected, say plainly that nothing was ordered. */}
-          {!storeConfig.live && <p className="preview-note"><b>This is a preview.</b> No order was sent and no payment was taken. The order number is a sample.</p>}
+          {!storeConfig.live && <p className="preview-note"><b>This is a preview.</b> {order.number ? "Your test order was saved for the shop to see, but no payment was taken." : "No order was sent and no payment was taken. The order number is a sample."}</p>}
           <dl className="placed-facts">
-            <div><dt>Order number</dt><dd>SJ-10001</dd></div>
+            <div><dt>Order number</dt><dd>SJ-{order.number ?? 10001}</dd></div>
             <div><dt>Delivering to</dt><dd>{order.state}</dd></div>
             <div><dt>Payment</dt><dd>{order.method}</dd></div>
           </dl>
@@ -65,7 +67,7 @@ export function OrderPlaced() {
         </div>
         <aside className="cart-sum">
           <h2>Your order</h2>
-          <OrderLines lines={order.lines} />
+          <OrderLines lines={lines} />
           <dl>
             <div><dt>Subtotal</dt><dd>{naira(goods)}</dd></div>
             {delivery && <div><dt>Delivery</dt><dd>{naira(delivery.fee)}</dd></div>}
@@ -80,6 +82,7 @@ export function OrderPlaced() {
 
 /** Small list of what is being bought, for the dark summary box. */
 export function OrderLines({ lines }: { lines: NonNullable<ReturnType<typeof lastOrder.get>>["lines"] }) {
+  const { getProduct, unitPrice } = useShop();
   return (
     <ul className="sum-lines">
       {lines.map((l) => {

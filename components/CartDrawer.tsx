@@ -1,12 +1,13 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { ADDED, lineId, subtotal, unitPrice, useCart } from "@/lib/cart";
-import { getProduct } from "@/lib/products";
+import { ADDED, lineId, useCart } from "@/lib/cart";
+import { useShop } from "@/lib/shop";
 import { naira } from "@/lib/store-config";
 import { Photo } from "./Photo";
 
 export function CartDrawer() {
+  const { getProduct, subtotal, unitPrice } = useShop();
   const dialog = useRef<HTMLDialogElement>(null);
   const lines = useCart();
   const [latest, setLatest] = useState<string[]>([]);

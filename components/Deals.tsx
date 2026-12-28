@@ -1,16 +1,17 @@
 "use client";
 import Link from "next/link";
 import { useRef } from "react";
-import { percentOff, products } from "@/lib/products";
+import { percentOff, soldOut } from "@/lib/products";
+import { useShop } from "@/lib/shop";
 import { naira } from "@/lib/store-config";
 import { AddButton } from "./AddButton";
 import { Photo } from "./Photo";
 
-const deals = products.filter((p) => p.was).sort((a, b) => percentOff(b) - percentOff(a));
-
 export function Deals() {
+  const deals = useShop().products.filter((p) => p.was && !soldOut(p)).sort((a, b) => percentOff(b) - percentOff(a)).slice(0, 12);
   const rail = useRef<HTMLUListElement>(null);
   const move = (dir: number) => rail.current?.scrollBy({ left: dir * rail.current.clientWidth * 0.7, behavior: "smooth" });
+  if (!deals.length) return null;
   return (
     <section className="deals">
       <div className="wrap deals-head">

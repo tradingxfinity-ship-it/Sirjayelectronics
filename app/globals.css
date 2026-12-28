@@ -767,3 +767,10 @@ legend b { color: var(--ink); font-weight: 600; }
   .placed-top p { font-size: 1rem; }
   .placed-facts { grid-template-columns: 1fr 1fr; }
 }
+
+/* Stock */
+.stock-left { color: #8a5a00; font-size: .9375rem; font-weight: 600; }
+.btn:disabled, .quick-add:disabled, .shelf-add:disabled { background: #dbe4e0; color: #4c6158; box-shadow: none; cursor: default; scale: 1; }
+.card[data-sold] .card-photo img { opacity: .55; }
+.card[data-sold] .quick-add { opacity: 1; translate: none; }
+.sum-problem { padding: .8rem 1rem; border-radius: 14px; background: #fbe3df; color: #7d1c12; font-size: .9375rem; font-weight: 600; }

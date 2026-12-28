@@ -1,14 +1,17 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import { pick } from "@/lib/products";
+import { fill } from "@/lib/products";
+import { useShop } from "@/lib/shop";
 import { Shelf } from "./Shelf";
 
-const stations = pick("bluetti-ac50b", "itel-power-tank", "ecoflow-delta-3-1500", "jackery-explorer-2000", "bluetti-ac200pl").map((product) => ({ product }));
+const first = ["bluetti-ac50b", "itel-power-tank", "ecoflow-delta-3-1500", "jackery-explorer-2000", "bluetti-ac200pl"];
 
 /** Power stations. The whole section goes dark with the switch. */
 export function PowerStations() {
+  const stations = fill(useShop().products, first, 5, (p) => p.type === "power-stations").map((product) => ({ product }));
   const [light, setLight] = useState(true);
+  if (!stations.length) return null;
   return (
     <section className="power" data-dark={!light || undefined}>
       <div className="wrap">

@@ -2,7 +2,8 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { addToCart } from "@/lib/cart";
-import { getProduct } from "@/lib/products";
+import { soldOut } from "@/lib/products";
+import { useShop } from "@/lib/shop";
 import { naira } from "@/lib/store-config";
 import { Photo } from "./Photo";
 
@@ -10,7 +11,7 @@ type Spot = { slug: string; at: [number, number, number, number]; shelf?: boolea
 
 // One room for each budget. A bigger budget adds more appliances, not only dearer ones.
 // `at` is in centimetres: left edge, height off the floor, width, height.
-const rooms: { name: string; items: Spot[] }[] = [
+const plans: { name: string; items: Spot[] }[] = [
   { name: "Budget", items: [
     { slug: "fridge-single-door", at: [50, 0, 55, 103] },
     { slug: "washing-machine-twin-tub", at: [165, 0, 78, 92] },
@@ -39,10 +40,13 @@ const rooms: { name: string; items: Spot[] }[] = [
     { slug: "microwave-42l", at: [506, 122, 54, 31], shelf: true },
   ] },
 ];
-const totals = rooms.map((r) => r.items.reduce((n, i) => n + getProduct(i.slug)!.price, 0));
 
 /** Appliances for a whole house at three budgets, drawn to scale. Swipes sideways on phones. */
 export function Lineup() {
+  const { getProduct } = useShop();
+  // Anything sold out or taken off the shop leaves the room.
+  const rooms = plans.map((r) => ({ ...r, items: r.items.filter((i) => { const p = getProduct(i.slug); return p && !soldOut(p); }) }));
+  const totals = rooms.map((r) => r.items.reduce((n, i) => n + getProduct(i.slug)!.price, 0));
   const [at, setAt] = useState(0);
   const scroller = useRef<HTMLDivElement>(null);
   // Which sides still have products out of sight.
@@ -54,7 +58,7 @@ export function Lineup() {
   useEffect(() => {
     look();
     const watch = new ResizeObserver(look);
-    watch.observe(scroller.current!);
+    if (scroller.current) watch.observe(scroller.current);
     return () => watch.disconnect();
   }, [at]);
   const addAll = () => addToCart(...rooms[at].items.map(({ slug }) => {
@@ -62,6 +66,7 @@ export function Lineup() {
     return { slug, color: p.colors[0].name, option: p.options?.[0].label, qty: 1 };
   }));
   const move = (dir: number) => scroller.current?.scrollBy({ left: dir * scroller.current.clientWidth * 0.75, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  if (rooms.some((r) => !r.items.length)) return null;
   return (
     <section className="lineup" aria-labelledby="lineup-title">
       <div className="wrap section-head">

@@ -1,9 +1,10 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import { clearCart, deliveryState, lineId, MAX_QTY, putBack, setQty, subtotal, unitPrice, useCart, useReady, type Line } from "@/lib/cart";
-import { getProduct, pick, products, type Category } from "@/lib/products";
-import { deliveryFor, naira, states } from "@/lib/store-config";
+import { clearCart, deliveryState, lineId, MAX_QTY, putBack, setQty, useCart, useReady, type Line } from "@/lib/cart";
+import { pickFrom, soldOut, type Category, type Product } from "@/lib/products";
+import { useShop } from "@/lib/shop";
+import { naira } from "@/lib/store-config";
 import { BannerScene } from "./BannerScene";
 import { Deals } from "./Deals";
 import { Photo } from "./Photo";
@@ -18,12 +19,12 @@ const goesWith: Record<Category, string[]> = {
   electronics: ["itel-power-tank", "table-fan", "oraimo-spacebox-max", "microwave", "bluetti-ac50b"],
 };
 
-function suggestions(lines: Line[]) {
+function suggestions(lines: Line[], products: Product[]) {
   const inCart = new Set(lines.map((l) => l.slug));
-  const kinds = [...new Set(lines.map((l) => getProduct(l.slug)!.category))];
+  const kinds = [...new Set(pickFrom(products, lines.map((l) => l.slug)).map((p) => p.category))];
   // One from each kind in turn, so a mixed cart gets a mixed row.
   const mixed = [0, 1, 2, 3, 4].flatMap((i) => kinds.map((k) => goesWith[k][i]));
-  return [...new Set([...pick(...mixed), ...products])].filter((p) => !inCart.has(p.slug)).slice(0, 4);
+  return [...new Set([...pickFrom(products, mixed), ...products])].filter((p) => !inCart.has(p.slug) && !soldOut(p)).slice(0, 4);
 }
 
 const bin = <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 5.5h13M8 5V3.2h4V5M5.2 5.5l.7 11.3h8.2l.7-11.3M8.4 8.8v4.8M11.6 8.8v4.8" /></svg>;
@@ -49,6 +50,7 @@ export function EmptyCart({ children }: { children?: React.ReactNode }) {
 }
 
 export function CartView() {
+  const { products, getProduct, unitPrice, subtotal, deliveryFor, states } = useShop();
   const lines = useCart();
   const ready = useReady();
   const [state, setState] = useState(deliveryState.get);
@@ -92,6 +94,7 @@ export function CartView() {
                   <div className="cart-what">
                     <Link href={`/product/${p.slug}`} className="line-name">{p.brand} {p.name}</Link>
                     <p className="muted">{[l.color, l.option].filter(Boolean).join(", ")}</p>
+                    {soldOut(p) ? <p className="error">Sold out. Remove it to order the rest.</p> : l.qty === p.stock && <p className="stock-left">That’s all we have left</p>}
                   </div>
                   <p className="cart-price">
                     <b>{naira(unitPrice(l) * l.qty)}</b>
@@ -101,7 +104,7 @@ export function CartView() {
                     <div className="stepper" role="group" aria-label={`Quantity of ${p.name}`}>
                       <button onClick={() => setQty(id, l.qty - 1)} disabled={l.qty === 1} aria-label={`One fewer ${p.name}`}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10h11" /></svg></button>
                       <span aria-live="polite">{l.qty}</span>
-                      <button onClick={() => setQty(id, l.qty + 1)} disabled={l.qty === MAX_QTY} aria-label={`One more ${p.name}`}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4.5v11M4.5 10h11" /></svg></button>
+                      <button onClick={() => setQty(id, l.qty + 1)} disabled={l.qty >= Math.min(MAX_QTY, p.stock ?? MAX_QTY)} aria-label={`One more ${p.name}`}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4.5v11M4.5 10h11" /></svg></button>
                     </div>
                     <button className="cart-remove" onClick={() => { setRemoved({ lines: [l], at, note: `${p.name} removed` }); setQty(id, 0); }} aria-label={`Remove ${p.name}`}>
                       {bin}Remove
@@ -133,7 +136,7 @@ export function CartView() {
       </div>
       <section className="wrap cart-also">
         <h2>Goes well with your order</h2>
-        <ul className="grid">{suggestions(lines).map((p) => <ProductCard key={p.slug} product={p} />)}</ul>
+        <ul className="grid">{suggestions(lines, products).map((p) => <ProductCard key={p.slug} product={p} />)}</ul>
       </section>
       <div className="cart-bar">
         <p><small>{delivery ? "Total" : "Total before delivery"}</small><b>{naira(total)}</b></p>

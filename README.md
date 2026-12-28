@@ -5,11 +5,31 @@ Online store for phones, accessories, gadgets and electronics in Nigeria. Built 
     npm install
     npm run dev
 
-- `lib/products.ts`: the sample catalogue (products, prices, deals, colours, specs)
-- `lib/store-config.ts`: delivery fees by state, the pay on delivery switch, and the preview notice
+- `lib/samples.ts`: the sample products. They fill a new database once, and the shop shows them while no database is connected
+- `lib/products.ts`: categories and kinds of product
+- `lib/store-config.ts`: the pay on delivery switch, the preview notice and the starting delivery fees
+- `app/admin`: the dashboard for products, prices, stock, orders and delivery fees
+- `db/schema.sql`: the database tables
 - `assets/`: the original photos. Run `npm run images` after changing one (see `CREDITS.md` for sources)
 - `app/globals.css`: brand colours and all styles
 - `components/Logo.tsx` and `app/icon.svg`: the placeholder logo
 - `client-questions.md`: what still needs an answer from the client
 
-Payments are not connected. Checkout checks the form, then ends without sending or storing anything.
+## Database and dashboard
+
+The shop uses a Supabase database. Put these in `.env.local` and in the Vercel project's environment variables. Never commit them.
+
+- `POSTGRES_URL`: the transaction pooler connection string
+- `SUPABASE_URL`: the project address, such as `https://abcd.supabase.co`
+- `SUPABASE_SECRET_KEY`: the secret key, used only on the server to save product photos
+
+Then:
+
+    npm run db:setup     # makes the tables, adds the samples and the photo storage
+    npm run admin:add    # makes a login for /admin, or resets its password
+
+Run `db:setup` before adding the variables to Vercel, because the site reads the database while it builds.
+
+To try things without Supabase, run `npm run db:local` and use `POSTGRES_URL=postgres://postgres:postgres@127.0.0.1:54329/postgres`.
+
+Payments are not connected. With a database, checkout saves each order as not paid. Without one, nothing is sent or stored.

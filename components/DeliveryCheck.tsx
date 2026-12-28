@@ -1,10 +1,12 @@
 "use client";
 import { useState } from "react";
-import { deliveryFor, naira, states } from "@/lib/store-config";
+import { useShop } from "@/lib/shop";
+import { naira } from "@/lib/store-config";
 
 export function DeliveryCheck() {
+  const { deliveryFor, states } = useShop();
   const [state, setState] = useState("Lagos");
-  const d = deliveryFor(state)!;
+  const d = deliveryFor(state);
   return (
     <div className="delivery-check">
       <label>
@@ -13,7 +15,7 @@ export function DeliveryCheck() {
           {states.map((s) => <option key={s}>{s}</option>)}
         </select>
       </label>
-      <p aria-live="polite"><strong>{naira(d.fee)}</strong> {d.days}</p>
+      <p aria-live="polite">{d && <><strong>{naira(d.fee)}</strong> {d.days}</>}</p>
     </div>
   );
 }

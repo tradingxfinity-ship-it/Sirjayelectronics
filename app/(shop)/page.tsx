@@ -6,14 +6,12 @@ import { DeliveryCheck } from "@/components/DeliveryCheck";
 import { Hero } from "@/components/Hero";
 import { Kinds } from "@/components/Kinds";
 import { Lineup } from "@/components/Lineup";
-import { Photo } from "@/components/Photo";
+import { Art, Photo } from "@/components/Photo";
 import { PowerStations } from "@/components/PowerStations";
 import { ProductCard } from "@/components/ProductCard";
-import { categories, getProduct, pick } from "@/lib/products";
+import { getCatalogue } from "@/lib/catalogue";
+import { categories, fill } from "@/lib/products";
 import { naira } from "@/lib/store-config";
-
-const phones = pick("iphone-16", "pixel-9-pro-xl", "xiaomi-15", "tecno-spark-20-pro");
-const audio = pick("oraimo-boompop-pro", "oraimo-spacebox-active", "oraimo-spacebuds-2");
 
 const phoneBudgets = [
   { href: "/shop/phones?budget=100k-300k", label: "₦100,000 to ₦300,000" },
@@ -21,7 +19,10 @@ const phoneBudgets = [
   { href: "/shop/phones?budget=over-700k", label: "Over ₦700,000" },
 ];
 
-export default function Home() {
+export default async function Home() {
+  const { products } = await getCatalogue();
+  const phones = fill(products, ["iphone-16", "pixel-9-pro-xl", "xiaomi-15", "tecno-spark-20-pro"], 4, (p) => p.type === "phones");
+  const audio = fill(products, ["oraimo-boompop-pro", "oraimo-spacebox-active", "oraimo-spacebuds-2"], 3, (p) => p.type === "audio");
   return (
     <main>
       <Hero />
@@ -33,8 +34,8 @@ export default function Home() {
             <li key={c.slug} className={`tile tile-${c.slug}`}>
               <Link href={`/shop/${c.slug}`}>
                 <span className="tile-copy"><b>{c.name}</b>{c.blurb}</span>
-                <span className="tile-photo"><Photo product={getProduct(c.face)!} cutout sizes="(max-width: 700px) 90vw, 620px" alt="" /></span>
-                {c.slug === "electronics" && <span className="tile-photo tile-photo-back"><Photo product={getProduct("fridge-side-by-side")!} cutout sizes="320px" alt="" /></span>}
+                <span className="tile-photo"><Art file={c.face} sizes="(max-width: 700px) 90vw, 620px" /></span>
+                {c.slug === "electronics" && <span className="tile-photo tile-photo-back"><Art file="fridge-side-by-side" sizes="320px" /></span>}
               </Link>
             </li>
           ))}

@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { categories, getProduct, type Category } from "@/lib/products";
-import { Photo } from "./Photo";
+import { categories, type Category } from "@/lib/products";
+import { Art } from "./Photo";
 
 const starts: Record<Category, { face: string; tint: string }> = {
   phones: { face: "galaxy-s25-ultra", tint: "#cfe9dc" },
-  accessories: { face: "power-bank-10000", tint: "#dcd8f0" },
+  accessories: { face: "power-bank-marble", tint: "#dcd8f0" },
   gadgets: { face: "dualsense", tint: "#f1e2bd" },
   electronics: { face: "firman-generator", tint: "#cfe0f3" },
 };
@@ -18,7 +18,7 @@ export function Starts({ title }: { title: string }) {
         {categories.map((c) => (
           <li key={c.slug} style={{ background: starts[c.slug].tint }}>
             <Link href={`/shop/${c.slug}`}>{c.name}</Link>
-            <span><Photo product={getProduct(starts[c.slug].face)!} cutout sizes="(max-width: 640px) 45vw, 260px" alt="" /></span>
+            <span><Art file={starts[c.slug].face} sizes="(max-width: 640px) 45vw, 260px" /></span>
           </li>
         ))}
       </ul>

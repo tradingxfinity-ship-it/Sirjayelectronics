@@ -1,9 +1,12 @@
 "use client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useRef, useState } from "react";
-import { clearCart, deliveryState, lastOrder, subtotal, useCart, useReady } from "@/lib/cart";
-import { deliveryFor, naira, states, storeConfig } from "@/lib/store-config";
+import { useRef, useState, useTransition } from "react";
+import { placeOrder } from "@/app/(shop)/checkout/actions";
+import { clearCart, deliveryState, lastOrder, useCart, useReady } from "@/lib/cart";
+import { checks } from "@/lib/order";
+import { useShop } from "@/lib/shop";
+import { naira, storeConfig } from "@/lib/store-config";
 import { EmptyCart } from "./CartView";
 import { OrderLines } from "./OrderPlaced";
 
@@ -14,16 +17,9 @@ const methods = [
   ...(storeConfig.payOnDelivery ? [{ id: "delivery", icon: "M2 6h12v11H2zM14 10h4.500l3.500 3.500V17h-8M6.500 19.500h.01M17.500 19.500h.01", label: "Pay on delivery", note: "Pay when it arrives" }] : []),
 ];
 
-const checks: Record<string, (v: string) => string | false> = {
-  name: (v) => !v && "Enter your full name",
-  phone: (v) => !/^(\+?234|0)[789]\d{9}$/.test(v.replace(/[\s-]/g, "")) && "Enter a Nigerian mobile number, such as 0803 123 4567",
-  email: (v) => !/^\S+@\S+\.\S+$/.test(v) && "Enter an email address, such as name@example.com",
-  state: (v) => !v && "Choose your state",
-  city: (v) => !v && "Enter your city or town",
-  address: (v) => !v && "Enter your street address",
-};
-
-export function CheckoutForm() {
+/** `saves` is true once a database is connected, so orders reach the admin dashboard. */
+export function CheckoutForm({ saves }: { saves: boolean }) {
+  const { subtotal, deliveryFor, states } = useShop();
   const lines = useCart();
   const ready = useReady();
   const router = useRouter();
@@ -31,6 +27,8 @@ export function CheckoutForm() {
   const [state, setState] = useState(deliveryState.get);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [placing, setPlacing] = useState(false);
+  const [problem, setProblem] = useState("");
+  const [sending, send] = useTransition();
 
   if (!ready || placing) return <main><div className="banner cart-top"><div className="wrap"><h1>Checkout</h1></div></div><div className="loading" /></main>;
   if (!lines.length) return <EmptyCart />;
@@ -52,11 +50,23 @@ export function CheckoutForm() {
       (form.current?.elements.namedItem(bad[0]) as HTMLElement | null)?.focus();
       return;
     }
-    // Payment goes here (Paystack or Flutterwave). Until then nothing is sent or stored.
-    lastOrder.set({ lines, state, method: methods.find((m) => m.id === data.get("method"))!.label });
-    setPlacing(true);
-    router.push("/checkout/complete");
-    clearCart();
+    const get = (n: string) => String(data.get(n) ?? "").trim();
+    const method = methods.find((m) => m.id === data.get("method"))!.label;
+    const total = goods + (delivery?.fee ?? 0);
+    setProblem("");
+    send(async () => {
+      // Payment goes here (Paystack or Flutterwave). Until then the order is saved as not paid.
+      const result = await placeOrder({ name: get("name"), phone: get("phone"), email: get("email"), state, city: get("city"), address: get("address"), landmark: get("landmark"), method, lines, total })
+        .catch(() => ({ error: "We couldn’t reach the shop. Check your internet and try again." }));
+      if ("error" in result) {
+        setProblem(result.error);
+        return;
+      }
+      lastOrder.set({ lines, state, method, number: result.number });
+      setPlacing(true);
+      router.push("/checkout/complete");
+      clearCart();
+    });
   }
 
   const field = (name: string, label: string, props: React.InputHTMLAttributes<HTMLInputElement> = {}) => (
@@ -123,12 +133,13 @@ export function CheckoutForm() {
             <div><dt>Delivery{delivery && <small>{delivery.days}</small>}</dt><dd>{delivery ? naira(delivery.fee) : "Choose a state"}</dd></div>
             <div className="total"><dt>Total</dt><dd>{total}</dd></div>
           </dl>
-          <button className="btn btn-gold btn-wide btn-big">Place order</button>
-          {!storeConfig.live && <p className="sum-note">Preview only. You won’t be charged and nothing will be sent.</p>}
+          {problem && <p className="sum-problem" role="alert">{problem}</p>}
+          <button className="btn btn-gold btn-wide btn-big" disabled={sending}>{sending ? "Placing order" : "Place order"}</button>
+          {!storeConfig.live && <p className="sum-note">{saves ? "Preview only. You won’t be charged, but the shop will see your test order and the details you typed." : "Preview only. You won’t be charged and nothing will be sent."}</p>}
         </aside>
         <div className="cart-bar cart-bar-low">
           <p><small>{delivery ? "Total" : "Total before delivery"}</small><b>{total}</b></p>
-          <button className="btn btn-gold">Place order</button>
+          <button className="btn btn-gold" disabled={sending}>{sending ? "Placing order" : "Place order"}</button>
         </div>
       </form>
     </main>

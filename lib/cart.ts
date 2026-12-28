@@ -1,6 +1,6 @@
 "use client";
-import { useSyncExternalStore } from "react";
-import { getProduct } from "./products";
+import { useMemo, useSyncExternalStore } from "react";
+import { useShop } from "./shop";
 
 export type Line = { slug: string; color: string; option?: string; qty: number };
 
@@ -15,8 +15,7 @@ function read(): Line[] {
   if (cache) return cache;
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) ?? "[]");
-    // Drop anything that is no longer in the catalogue.
-    cache = Array.isArray(saved) ? saved.filter((l) => l && getProduct(l.slug)?.colors.some((c) => c.name === l.color) && l.qty > 0) : EMPTY;
+    cache = Array.isArray(saved) ? saved.filter((l) => l && typeof l.slug === "string" && l.qty > 0) : EMPTY;
   } catch {
     cache = EMPTY;
   }
@@ -46,7 +45,15 @@ function subscribe(cb: () => void) {
   };
 }
 
-export const useCart = () => useSyncExternalStore(subscribe, read, () => EMPTY);
+/** The cart, without anything the shop no longer sells and never more than is in stock. */
+export function useCart() {
+  const lines = useSyncExternalStore(subscribe, read, () => EMPTY);
+  const { sells, getProduct } = useShop();
+  return useMemo(() => lines.filter(sells).map((l) => {
+    const stock = getProduct(l.slug)!.stock;
+    return stock && l.qty > stock ? { ...l, qty: stock } : l;
+  }), [lines, sells, getProduct]);
+}
 
 /** False on the server and during hydration, so pages don't flash an empty cart. */
 export const useReady = () => useSyncExternalStore(() => () => {}, () => true, () => false);
@@ -84,25 +91,17 @@ export const deliveryState = {
   set: (state: string) => { try { sessionStorage.setItem("sirjay-state", state); } catch {} },
 };
 
-type Order = { lines: Line[]; state: string; method: string };
+type Order = { lines: Line[]; state: string; method: string; number?: number };
 
 /** What was just ordered, for the thank-you page. No name, phone or address, and it goes when the tab closes. */
 export const lastOrder = {
   get: (): Order | null => {
     try {
       const o = JSON.parse(sessionStorage.getItem("sirjay-order") ?? "null");
-      const lines = o?.lines?.filter((l: Line) => getProduct(l.slug)) ?? [];
-      return lines.length ? { ...o, lines } : null;
+      return o?.lines?.length ? o : null;
     } catch { return null; }
   },
   set: (order: Order) => { try { sessionStorage.setItem("sirjay-order", JSON.stringify(order)); } catch {} },
 };
 
 export const clearCart = () => write([]);
-
-export function unitPrice(l: Line) {
-  const p = getProduct(l.slug)!;
-  return p.price + (p.options?.find((o) => o.label === l.option)?.add ?? 0);
-}
-
-export const subtotal = (lines: Line[]) => lines.reduce((sum, l) => sum + unitPrice(l) * l.qty, 0);

@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { addToCart, useCart } from "@/lib/cart";
-import { percentOff, type Product } from "@/lib/products";
+import { percentOff, soldOut, type Product } from "@/lib/products";
 import { naira } from "@/lib/store-config";
 import { AddButton } from "./AddButton";
 import { DeliveryCheck } from "./DeliveryCheck";
@@ -40,7 +40,7 @@ export function ProductView({ product: p, extras }: { product: Product; extras: 
           <p className="product-brand">{p.brand}</p>
           <h1>{p.name}</h1>
           {p.condition && <p>Condition: {p.condition}</p>}
-          <p className="lede">{p.summary}</p>
+          {p.summary && <p className="lede">{p.summary}</p>}
           <p className="product-price" aria-live="polite">
             {naira(price)}
             {p.was && <><s><span className="sr">was </span>{naira(p.was + (option?.add ?? 0))}</s><span className="off">{percentOff(p)}% off</span></>}
@@ -71,18 +71,19 @@ export function ProductView({ product: p, extras }: { product: Product; extras: 
               </div>
             </fieldset>
           )}
-          <button className="btn btn-gold btn-wide btn-big" onClick={add}>Add to cart</button>
+          {!!p.stock && p.stock <= 3 && <p className="stock-left">Only {p.stock} left</p>}
+          <button className="btn btn-gold btn-wide btn-big" onClick={add} disabled={soldOut(p)}>{soldOut(p) ? "Sold out" : "Add to cart"}</button>
           <DeliveryCheck />
         </div>
       </div>
 
-      <dl className="facts">{p.facts.map(([big, small]) => <div key={small}><dt>{small}</dt><dd>{big}</dd></div>)}</dl>
+      {p.facts.length > 0 && <dl className="facts">{p.facts.map(([big, small]) => <div key={small}><dt>{small}</dt><dd>{big}</dd></div>)}</dl>}
 
       <div className="details">
-        <section>
+        {p.specs.length > 0 && <section>
           <h2>Specifications</h2>
           <dl className="specs">{p.specs.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-        </section>
+        </section>}
         <section>
           <h2>{p.category === "electronics" ? "More for the house" : "Goes well with it"}</h2>
           <ul className="extras">
@@ -100,7 +101,7 @@ export function ProductView({ product: p, extras }: { product: Product; extras: 
       <div className="buy-bar">
         <Link href="/cart" className="bar-cart" aria-label={`Cart, ${count} ${count === 1 ? "item" : "items"}`}><CartIcon />{count > 0 && <span className="count">{count}</span>}</Link>
         <p><b>{naira(price)}</b><small>{[color.name, option?.label].filter(Boolean).join(", ")}</small></p>
-        <button className="btn btn-gold" onClick={add}>Add to cart</button>
+        <button className="btn btn-gold" onClick={add} disabled={soldOut(p)}>{soldOut(p) ? "Sold out" : "Add to cart"}</button>
       </div>
     </>
   );

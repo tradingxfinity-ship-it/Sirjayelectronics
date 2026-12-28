@@ -3,15 +3,16 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { BannerScene } from "@/components/BannerScene";
 import { ShopResults } from "@/components/ShopBrowser";
-import { categories, collections, getProduct, products } from "@/lib/products";
+import { getCatalogue } from "@/lib/catalogue";
+import { categories, collections, type Product } from "@/lib/products";
 
 type Props = { params: Promise<{ category: string }> };
 
 function find(slug: string) {
   const c = categories.find((c) => c.slug === slug);
-  if (c) return { ...c, list: products.filter((p) => p.category === c.slug) };
+  if (c) return { ...c, has: (p: Product) => p.category === c.slug };
   const group = collections.find((g) => g.slug === slug);
-  return group && { ...group, list: group.items.flatMap((s) => getProduct(s) ?? []) };
+  return group && { ...group, has: (p: Product) => group.types.includes(p.type) && (group.slug !== "appliances" || p.category === "electronics") };
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -33,7 +34,7 @@ export default async function CategoryPage({ params }: Props) {
           <BannerScene name={c.slug} />
         </div>
       </div>
-      <ShopResults list={c.list} />
+      <ShopResults list={(await getCatalogue()).products.filter(c.has)} />
     </main>
   );
 }

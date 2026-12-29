@@ -17,7 +17,7 @@ const scenes: Record<string, Prop[]> = {
   cart: [["smart-tv-55", 78, 76, { up: 6 }], ["fridge-side-by-side", 206, 106], ["oraimo-boompop-pro-gold", 34, 84], ["macbook-air", 128, 74, { up: -8 }], ["washing-machine", 168, 66], ["iphone-17-pro-max-orange", 80, 84, { turn: -6 }]],
   lost: [["fridge-double-door", 210, 104], ["microwave", 112, 66, { up: -6 }], ["oraimo-spacebox-max", 42, 98], ["table-fan", 170, 84]],
   phones: fan,
-  accessories: [["usb-c-cable", 40, 102], ["charger", 204, 92, { up: -10, turn: 7 }], ["magsafe-case", 136, 110], ["power-bank-marble", 80, 60, { up: -7 }], ["power-bank", 186, 46, { up: -7 }]],
+  accessories: [["oraimo-cable-white", 77, 96, { turn: -3 }], ["case-ultramarine", 153, 106, { turn: 9 }], ["case-clear", 116, 110, { turn: -4 }], ["oraimo-power-bank-blue", 32, 92, { turn: -4 }], ["oraimo-power-bank-orange", 208, 96], ["oraimo-charger-white", 172, 62, { up: -10 }]],
   gadgets: [["oraimo-spacebox-max", 44, 104], ["ipad-pro", 164, 100], ["oraimo-boompop-pro-gold", 203, 96], ["macbook-air", 114, 90], ["dualsense", 42, 54, { turn: -6 }], ["apple-watch", 164, 66]],
   electronics: [["smart-tv-55", 112, 84, { up: 4 }], ["fridge-freezer", 28, 102], ["fridge-side-by-side", 188, 108], ["washing-machine", 60, 68], ["washing-machine-12kg", 216, 66], ["firman-generator", 142, 64]],
   televisions: [["smart-tv-55", 54, 78], ["smart-tv", 188, 80], ["smart-tv-65", 120, 98]],

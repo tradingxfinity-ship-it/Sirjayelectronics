@@ -67,6 +67,8 @@ Official product photos, saved from the sites named below. These belong to the m
 - bluetti-ac50b, bluetti-ac200pl: bluettipower.co.uk
 - jackery-explorer-2000: uk.jackery.com
 - ecoflow-delta-3-1500: uk.ecoflow.com
+- oraimo-power-bank-orange, oraimo-power-bank-blue, oraimo-charger-white, oraimo-cable-white: ng.oraimo.com
+- case-clear, case-ultramarine: apple.com
 - fridge-single-door, fridge-double-door, washing-machine-twin-tub: thermocool.com.ng (Haier Thermocool)
 - washing-machine-12kg, tower-ac (Hisense), microwave-42l (LG): fouanistore.com, a Nigerian shop. Ask them or the maker
 

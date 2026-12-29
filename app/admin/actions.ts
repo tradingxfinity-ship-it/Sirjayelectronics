@@ -1,12 +1,13 @@
 "use server";
 import { refresh, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import { endSession, requireAdmin, startSession } from "@/lib/admin";
 import { CATALOGUE } from "@/lib/catalogue";
 import { db, dbOn } from "@/lib/db";
 import { steps, type OrderLine, type Status } from "@/lib/order";
 import { hashPassword, MIN_PASSWORD, passwordMatches } from "@/lib/password";
-import { isOurPhoto, savePhoto } from "@/lib/photos";
+import { clearUnusedPhotos, isOurPhoto, savePhoto } from "@/lib/photos";
 import { types } from "@/lib/products";
 import { visitor } from "@/lib/visitor";
 
@@ -63,7 +64,9 @@ export async function uploadPhoto(form: FormData): Promise<{ src: string } | { e
   const file = form.get("photo");
   if (!(file instanceof Blob) || !file.size) return { error: "Choose a photo first." };
   try {
-    return { src: await savePhoto(file) };
+    const src = await savePhoto(file);
+    await db()`insert into photos (src) values (${src})`;
+    return { src };
   } catch (e) {
     console.error("Photo not saved", e);
     return { error: "That photo couldn’t be saved. Try again, or try another photo." };
@@ -111,6 +114,7 @@ export async function saveProduct(slug: string | null, d: Draft): Promise<Result
     }
   }
   updateTag(CATALOGUE);
+  after(clearUnusedPhotos);
   redirect(`/admin/products?saved=${slug ? "changed" : "added"}`);
 }
 
@@ -119,6 +123,7 @@ export async function deleteProduct(slug: string): Promise<Result> {
   if (!dbOn) return sampleOnly;
   await db()`delete from products where slug = ${String(slug)}`;
   updateTag(CATALOGUE);
+  after(clearUnusedPhotos);
   redirect("/admin/products?saved=deleted");
 }
 

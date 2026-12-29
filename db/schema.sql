@@ -50,6 +50,12 @@ create table if not exists orders (
 );
 create index if not exists orders_newest on orders (created_at desc);
 
+-- Every photo uploaded through the dashboard, so ones nothing uses any more can be cleared out.
+create table if not exists photos (
+  src text primary key,
+  created_at timestamptz not null default now()
+);
+
 create table if not exists admins (
   id integer generated always as identity primary key,
   email text not null unique,
@@ -73,6 +79,7 @@ create table if not exists login_failures (
 alter table products enable row level security;
 alter table delivery enable row level security;
 alter table orders enable row level security;
+alter table photos enable row level security;
 alter table admins enable row level security;
 alter table admin_sessions enable row level security;
 alter table login_failures enable row level security;

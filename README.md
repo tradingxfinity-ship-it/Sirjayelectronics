@@ -21,7 +21,7 @@ The shop uses a Supabase database. Put these in `.env.local` and in the Vercel p
 
 - `POSTGRES_URL`: the transaction pooler connection string
 - `SUPABASE_URL`: the project address, such as `https://abcd.supabase.co`
-- `SUPABASE_SECRET_KEY`: the secret key, used only on the server to save product photos
+- `SUPABASE_SECRET_KEY`: the secret key, used only on the server to save and clear out product photos
 
 Then:
 
@@ -29,6 +29,8 @@ Then:
     npm run admin:add    # makes a login for /admin, or resets its password
 
 Run `db:setup` before adding the variables to Vercel, because the site reads the database while it builds.
+
+Each uploaded photo is kept as four small WebP files, about 300 KB at most together. The original is never kept. A photo that no product or order uses is deleted the next time a product is saved or deleted, once it is a day old.
 
 While no database is connected, `/admin` opens without a login and shows samples that can’t be changed. The login comes back once `POSTGRES_URL` is set.
 

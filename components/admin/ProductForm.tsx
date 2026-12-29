@@ -20,18 +20,21 @@ async function square(file: File, fit: Fit) {
     img.src = url;
     await img.decode();
     const { naturalWidth: w, naturalHeight: h } = img;
-    const size = Math.min(1400, Math.max(600, fit === "fill" ? Math.min(w, h) : Math.max(w, h)));
-    const scale = fit === "fill" ? size / Math.min(w, h) : size / Math.max(w, h);
     const canvas = document.createElement("canvas");
-    canvas.width = canvas.height = size;
-    const pen = canvas.getContext("2d")!;
-    pen.fillStyle = "#fff";
-    pen.fillRect(0, 0, size, size);
-    pen.imageSmoothingQuality = "high";
-    pen.drawImage(img, (size - w * scale) / 2, (size - h * scale) / 2, w * scale, h * scale);
-    for (const quality of [0.9, 0.8, 0.65, 0.5]) {
-      const blob = await new Promise<Blob | null>((done) => canvas.toBlob(done, "image/jpeg", quality));
-      if (blob && blob.size < 900_000) return blob;
+    // 1080 is the largest size the shop shows, so the smaller try still looks sharp.
+    for (const most of [1400, 1080, 800]) {
+      const size = Math.min(most, Math.max(600, fit === "fill" ? Math.min(w, h) : Math.max(w, h)));
+      const scale = fit === "fill" ? size / Math.min(w, h) : size / Math.max(w, h);
+      canvas.width = canvas.height = size;
+      const pen = canvas.getContext("2d")!;
+      pen.fillStyle = "#fff";
+      pen.fillRect(0, 0, size, size);
+      pen.imageSmoothingQuality = "high";
+      pen.drawImage(img, (size - w * scale) / 2, (size - h * scale) / 2, w * scale, h * scale);
+      for (const quality of [0.9, 0.8, 0.65, 0.5]) {
+        const blob = await new Promise<Blob | null>((done) => canvas.toBlob(done, "image/jpeg", quality));
+        if (blob && blob.size < 900_000) return blob;
+      }
     }
     throw new Error("too big");
   } finally {

@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useCart } from "@/lib/cart";
 import { categories } from "@/lib/products";
 import { Logo } from "./Logo";
+import { CartIcon } from "./TabBar";
 
 export function Header() {
   const count = useCart().reduce((n, l) => n + l.qty, 0);
@@ -22,10 +23,10 @@ export function Header() {
         {/* The Shop and category pages have their own, larger search box. */}
         {path !== "/shop" && !path.startsWith("/shop/") && <Form action="/shop" className="search" role="search">
           <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx={9} cy={9} r={5.5} /><path d="M13.2 13.2 L17 17" /></svg>
-          <input type="search" name="q" placeholder="Search products" aria-label="Search products" />
+          <input type="search" name="q" placeholder="Search" aria-label="Search products" />
         </Form>}
         <Link href="/cart" className="cart-link" aria-label={`Cart, ${count} ${count === 1 ? "item" : "items"}`}>
-          Cart{count > 0 && <span className="count">{count}</span>}
+          <CartIcon />Cart{count > 0 && <span className="count">{count}</span>}
         </Link>
       </div>
     </header>

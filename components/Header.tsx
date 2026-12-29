@@ -19,8 +19,8 @@ export function Header() {
             <Link key={c.slug} href={`/shop/${c.slug}`} aria-current={path === `/shop/${c.slug}` ? "page" : undefined}>{c.name}</Link>
           ))}
         </nav>
-        {/* The Shop page has its own, larger search box. */}
-        {path !== "/shop" && <Form action="/shop" className="search" role="search">
+        {/* The Shop and category pages have their own, larger search box. */}
+        {path !== "/shop" && !path.startsWith("/shop/") && <Form action="/shop" className="search" role="search">
           <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx={9} cy={9} r={5.5} /><path d="M13.2 13.2 L17 17" /></svg>
           <input type="search" name="q" placeholder="Search products" aria-label="Search products" />
         </Form>}

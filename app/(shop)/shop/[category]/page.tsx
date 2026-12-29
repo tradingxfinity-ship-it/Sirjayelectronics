@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { BannerScene } from "@/components/BannerScene";
-import { ShopResults } from "@/components/ShopBrowser";
+import { ShopResults, ShopSearch } from "@/components/ShopBrowser";
 import { getCatalogue } from "@/lib/catalogue";
 import { categories, collections, type Product } from "@/lib/products";
 
@@ -29,12 +29,12 @@ export default async function CategoryPage({ params }: Props) {
   return (
     <main>
       <div className="banner">
-        <div className="wrap banner-in">
-          <div><h1>{c.name}</h1><p className="lede">{c.blurb}</p></div>
+        <div className="wrap banner-in banner-shop">
+          <div><h1>{c.name}</h1><p className="lede">{c.blurb}</p><ShopSearch key={c.slug} within={c.name} /></div>
           <BannerScene name={c.slug} />
         </div>
       </div>
-      <ShopResults list={(await getCatalogue()).products.filter(c.has)} />
+      <ShopResults list={(await getCatalogue()).products.filter(c.has)} within={c.name} />
     </main>
   );
 }

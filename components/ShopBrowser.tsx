@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { budgets, filterProducts, readQuery, writeQuery, type Query } from "@/lib/filter";
@@ -23,7 +24,9 @@ function useQuery() {
   return [query, set] as const;
 }
 
-export function ShopSearch() {
+/** Searches as someone types. Give it a category name when it only looks inside that category. */
+export function ShopSearch({ within }: { within?: string }) {
+  const label = within ? `Search ${within.toLowerCase()}` : "";
   const [{ q }, set] = useQuery();
   const input = useRef<HTMLInputElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -39,7 +42,7 @@ export function ShopSearch() {
   return (
     <form className="search" role="search" onSubmit={(e) => { e.preventDefault(); search(0); input.current?.blur(); }}>
       <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx={9} cy={9} r={5.5} /><path d="M13.2 13.2 L17 17" /></svg>
-      <input ref={input} type="search" name="q" defaultValue={q} onChange={() => search(180)} placeholder="What are you looking for?" aria-label="Search the shop" autoComplete="off" enterKeyHint="search" />
+      <input ref={input} type="search" name="q" defaultValue={q} onChange={() => search(180)} placeholder={label || "What are you looking for?"} aria-label={label || "Search the shop"} autoComplete="off" enterKeyHint="search" />
     </form>
   );
 }
@@ -81,7 +84,7 @@ function FilterFields({ list, query, set, name }: { list: Product[]; query: Quer
   );
 }
 
-export function ShopResults({ list }: { list: Product[] }) {
+export function ShopResults({ list, within }: { list: Product[]; within?: string }) {
   const [query, write] = useQuery();
   const sheet = useRef<HTMLDialogElement>(null);
   const results = useRef<HTMLDivElement>(null);
@@ -131,9 +134,21 @@ export function ShopResults({ list }: { list: Product[] }) {
           <ul className="grid">{shown.map((p) => <ProductCard key={p.slug} product={p} />)}</ul>
         ) : (
           <div className="empty">
-            <h2>Nothing matches that</h2>
-            <p>Remove a filter, or search for a shorter word such as “charger”.</p>
-            <button type="button" className="btn" onClick={clear}>Show everything</button>
+            <h2>{within && query.q ? `No match in ${within.toLowerCase()}` : "Nothing matches that"}</h2>
+            {within && query.q ? (
+              <>
+                <p>It may be in another part of the shop.</p>
+                <div className="empty-actions">
+                  <Link href={`/shop?q=${encodeURIComponent(query.q)}`} className="btn">Search the whole shop</Link>
+                  <button type="button" className="btn btn-ghost" onClick={clear}>Show all {within.toLowerCase()}</button>
+                </div>
+              </>
+            ) : (
+              <>
+                <p>Remove a filter, or search for a shorter word such as “charger”.</p>
+                <button type="button" className="btn" onClick={clear}>Show everything</button>
+              </>
+            )}
           </div>
         )}
       </div>

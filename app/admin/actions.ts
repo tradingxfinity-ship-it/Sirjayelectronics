@@ -13,7 +13,7 @@ import { visitor } from "@/lib/visitor";
 
 export type Result = { error?: string; ok?: string };
 /** Sent back while only the samples are showing. */
-const sampleOnly: { error: string } = { error: "This is a sample view, so changes aren’t saved yet." };
+const sampleOnly: { error: string } = { error: "Saving isn’t switched on yet, so nothing was changed." };
 const MOST = 1_000_000_000;
 const text = (v: unknown, max = 200) => String(v ?? "").trim().replace(/\s+/g, " ").slice(0, max);
 /** A whole number of zero or more, or undefined for anything else. */

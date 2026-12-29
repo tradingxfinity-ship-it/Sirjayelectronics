@@ -23,18 +23,18 @@ function sampleOrders(): Order[] {
     });
     const at = new Date(Date.now() - minutesAgo * 60_000);
     const goods = lines.reduce((n, l) => n + l.price * l.qty, 0), fee = sampleDelivery.find((d) => d.state === state)!.fee;
-    return { id, created_at: at, status, paid_at: paid ? at : null, name, phone: "0800 000 0000", email: "sample@example.com", state, city, address: "12 Sample Street", landmark: "the central market", method, lines, goods, delivery_fee: fee, total: goods + fee };
+    return { id, created_at: at, status, paid_at: paid ? at : null, name, phone: "0800 000 0000", email: "customer@example.com", state, city, address: "12 Market Road", landmark: "the central market", method, lines, goods, delivery_fee: fee, total: goods + fee };
   };
   return [
-    make(10009, 6, "new", false, "Sample Customer 9", "Ikeja", "Lagos", "Bank transfer", [["oraimo-boompop-pro", 1], ["usb-c-cable", 2]]),
-    make(10008, 14, "new", true, "Sample Customer 8", "Wuse", "FCT Abuja", "Card", [["iphone-16", 1]]),
-    make(10007, 25, "new", true, "Sample Customer 7", "Port Harcourt", "Rivers", "Card", [["fridge-double-door", 1], ["split-ac", 1], ["table-fan", 2]]),
-    make(10006, 1500, "packed", true, "Sample Customer 6", "Ibadan", "Oyo", "USSD", [["smart-tv-43", 1]]),
-    make(10005, 1700, "packed", true, "Sample Customer 5", "Lekki", "Lagos", "Card", [["itel-power-tank", 1]]),
-    make(10004, 3100, "sent", true, "Sample Customer 4", "Kano", "Kano", "Bank transfer", [["infinix-note-40-pro", 2]]),
-    make(10003, 7400, "delivered", true, "Sample Customer 3", "Enugu", "Enugu", "Card", [["washing-machine-7kg", 1]]),
-    make(10002, 9000, "cancelled", false, "Sample Customer 2", "Jos", "Plateau", "Bank transfer", [["dualsense", 1]]),
-    make(10001, 11800, "delivered", true, "Sample Customer 1", "Benin City", "Edo", "Card", [["microwave", 1], ["power-bank-10000", 1]]),
+    make(10009, 6, "new", false, "Chioma Eze", "Ikeja", "Lagos", "Bank transfer", [["oraimo-boompop-pro", 1], ["usb-c-cable", 2]]),
+    make(10008, 14, "new", true, "Zainab Yusuf", "Wuse", "FCT Abuja", "Card", [["iphone-16", 1]]),
+    make(10007, 25, "new", true, "Ibim George", "Port Harcourt", "Rivers", "Card", [["fridge-double-door", 1], ["split-ac", 1], ["table-fan", 2]]),
+    make(10006, 1500, "packed", true, "Funke Alabi", "Ibadan", "Oyo", "USSD", [["smart-tv-43", 1]]),
+    make(10005, 1700, "packed", true, "Tunde Bakare", "Lekki", "Lagos", "Card", [["itel-power-tank", 1]]),
+    make(10004, 3100, "sent", true, "Aisha Musa", "Kano", "Kano", "Bank transfer", [["infinix-note-40-pro", 2]]),
+    make(10003, 7400, "delivered", true, "Kunle Adeyemi", "Enugu", "Enugu", "Card", [["washing-machine-7kg", 1]]),
+    make(10002, 9000, "cancelled", false, "Halima Bello", "Jos", "Plateau", "Bank transfer", [["dualsense", 1]]),
+    make(10001, 11800, "delivered", true, "Emeka Nwosu", "Benin City", "Edo", "Card", [["microwave", 1], ["power-bank-10000", 1]]),
   ];
 }
 

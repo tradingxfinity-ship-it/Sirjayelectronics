@@ -211,4 +211,3 @@ a.row:hover { background: #f4f9f6; }
 /* The shop leaves room for its own phone menu; the dashboard does that itself. */
 body:has(.admin) { padding-bottom: 0; background: var(--forest); }
 
-.sample-note { margin-bottom: 1rem; padding: .7rem 1rem; border-radius: 14px; background: #fbeccb; color: #553800; font-size: .9375rem; }
